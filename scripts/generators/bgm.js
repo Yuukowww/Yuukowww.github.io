@@ -22,6 +22,7 @@ hexo.extend.generator.register("bgm", async function (locals) {
     const song = { name: track.name, artist: track.artist };
     for (const [field, extension] of Object.entries(assetExtensions)) {
       const source = track[field];
+      if (field === "lrc" && (source == null || source === "")) continue;
       const url = typeof source === "string" && URL.canParse(source) ? new URL(source) : null;
       if (url?.origin !== "https://files.yuuko.site" ||
           !url.pathname.startsWith("/music/") || !url.pathname.endsWith(extension)) {
@@ -61,7 +62,7 @@ hexo.extend.generator.register("bgm", async function (locals) {
     }
   }
   const songs = playlist.map(({ name, artist, url, pic, lrc }) => ({
-    name, artist, url: url.path, pic: pic.path, lrc: lrc.path
+    name, artist, url: url.path, pic: pic.path, lrc: lrc?.path ?? ""
   }));
   routes.push({ path: "music/playlist.json", data: JSON.stringify(songs) });
   return routes;
