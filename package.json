@@ -12,7 +12,7 @@
     "build": "hexo clean && hexo generate && pagefind --site public",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "postinstall": "patch-package",
+    "postinstall": "patch-package && node tools/patch-nyx-player.cjs",
     "server": "hexo server",
     "test": "node tests/reading-index-filter.test.js && node tests/bibliography.test.js && node tests/audio.test.js",
     "test:toc": "node tests/toc.test.js",
