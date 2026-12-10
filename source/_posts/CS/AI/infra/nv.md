@@ -1,0 +1,28 @@
+---
+title: Infra -- Nvidia计算单元和CUDA
+date: 2026-12-07
+updated: 2026-12-07
+categories: Infra
+tag: [Infra]
+description: GEMM, Nvidia 计算卡的架构以及CUDA的相关库
+cover: picture/chisa1.jpg
+---
+
+# Nvidia 计算单元
+
+Nvidia GPU计算单元
+- **SM**(Streaming MultiProcessor), GPU 中的基本计算单元, 包含不同精度的计算核心
+- **SP**(Streaming Processor) -- CUDA core, SM 中负责计算的计算单元，由SM的调度机制分配使用
+- 存储单元
+    - Shared Memory 共享内存
+    - L1/L2 Cache
+
+SM外部可调用编址空间 HBM
+
+线程组warp通过SIMT(共享指令处理不同数据)的方式并行计算，一个wrap包含32条线程
+
+## CUDA 硬件流水线
+
+
+
+
