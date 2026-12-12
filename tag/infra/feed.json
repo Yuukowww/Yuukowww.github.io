@@ -1,0 +1,18 @@
+{
+    "version": "https://jsonfeed.org/version/1",
+    "title": "Yuukoの小屋 • All posts by \"infra\" tag",
+    "description": "Amor che nella mente mi ragiona.",
+    "home_page_url": "https://yuuko.site",
+    "items": [
+        {
+            "id": "https://yuuko.site/CS/AI/infra/nv/",
+            "url": "https://yuuko.site/CS/AI/infra/nv/",
+            "title": "Infra -- Nvidia计算单元和CUDA",
+            "date_published": "2026-12-06T16:00:00.000Z",
+            "content_html": "<link rel=\"stylesheet\" type=\"text/css\" href=\"https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css\"><h1 id=\"nvidia-计算单元\"><a class=\"anchor\" href=\"#nvidia-计算单元\">#</a> Nvidia 计算单元</h1>\n<p>Nvidia GPU计算单元</p>\n<ul>\n<li><strong>SM</strong>(Streaming MultiProcessor), GPU 中的基本计算单元, 包含不同精度的计算核心</li>\n<li><strong>SP</strong>(Streaming Processor) -- CUDA core, SM 中负责计算的计算单元，由SM的调度机制分配使用</li>\n<li>存储单元\n<ul>\n<li>Shared Memory 共享内存</li>\n<li>L1/L2 Cache</li>\n</ul>\n</li>\n</ul>\n<p>SM外部可调用编址空间 HBM</p>\n<p>线程组warp通过SIMT(共享指令处理不同数据)的方式并行计算，一个wrap包含32条线程</p>\n<h2 id=\"cuda-硬件流水线\"><a class=\"anchor\" href=\"#cuda-硬件流水线\">#</a> CUDA 硬件流水线</h2>\n",
+            "tags": [
+                "Infra"
+            ]
+        }
+    ]
+}
