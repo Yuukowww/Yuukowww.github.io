@@ -32,5 +32,5 @@ cover: picture/kasuga9.jpg
 
 明确了双卡卡间负载不均衡的原因后，构思出了两个方案
 - 双卡基于卡内多Slot进行负载平衡
-- 异步推理，类似于{% post_link  source/_post/CS/RL/verl/verl03 异步Trainer Buffer %} 的实现
+- 异步推理，类似于{% post_link  CS/RL/verl/verl03 异步Trainer Buffer %} 的实现
 
