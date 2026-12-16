@@ -22,6 +22,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - 404.html
 
 new_post_name: :title.md
 default_layout: post
@@ -84,12 +85,6 @@ knowledge_graph:
   title: 知识网络
   height: 620px
   include_uncategorized: false
-
-deploy:
-  type: git
-  repo: https://github.com/Yuukowww/Yuukowww.github.io
-  branch: gh-pages
-  message: "Site updated: {{ now('YYYY-MM-DD HH:mm:ss') }}"
 
 feed:
   type:

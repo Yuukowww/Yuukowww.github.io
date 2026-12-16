@@ -1,4 +1,4 @@
-name: Pages
+name: Cloudflare Pages
 
 env:
   TZ: Asia/Shanghai
@@ -27,25 +27,26 @@ jobs:
     needs: checks
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          node-version: '22'
+          package-manager-cache: false
       - name: Download checked site
         uses: actions/download-artifact@v4
         with:
           name: checked-blog-site
           path: public/
-
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Verify deployment directory
+        run: |
+          test -s public/index.html
+          test -s public/404.html
+          test -s public/pagefind/pagefind.js
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-          publish_branch: gh-pages
-          force_orphan: true  # 确保干净的部署历史
-          user_name: 'github-actions[bot]'
-          user_email: 'github-actions[bot]@users.noreply.github.com'
-          commit_message: ${{ github.event.head_commit.message || github.sha }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.173.1'
+          packageManager: npm
+          command: pages deploy public --project-name=yuuko-blog --branch=main --commit-hash=${{ github.sha }}
