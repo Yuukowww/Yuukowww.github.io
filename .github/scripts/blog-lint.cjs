@@ -206,7 +206,9 @@ function main(stage) {
   if (!["source", "html"].includes(stage)) throw new Error("Usage: node .github/scripts/blog-lint.cjs source|html");
   const directory = path.join(root, stage === "source" ? "source" : "public");
   if (!fs.existsSync(directory)) throw new Error(`Missing ${directory}; build the site before HTML checks.`);
-  const inputs = files(directory, stage === "source" ? /\.(?:md|markdown|mkd|mkdn|mdwn|mdtxt|mdtext)$/i : /\.html$/i);
+  const pending = stage === "source" ? require("../../scripts/lib/pending.cjs").pendingPosts(root) : new Set();
+  const inputs = files(directory, stage === "source" ? /\.(?:md|markdown|mkd|mkdn|mdwn|mdtxt|mdtext)$/i : /\.html$/i)
+    .filter(filename => !pending.has(filename));
   if (!inputs.length) throw new Error(`No input files in ${directory}`);
   const lint = stage === "source" ? lintSource : lintHtml;
   const results = inputs.flatMap(filename => lint(fs.readFileSync(filename, "utf8"), path.relative(root, filename).split(path.sep).join("/")));

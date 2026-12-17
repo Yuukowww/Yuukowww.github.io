@@ -14,7 +14,7 @@
     "deploy": "npx --yes wrangler@4.173.1 pages deploy public --project-name=yuuko-blog --branch=main",
     "postinstall": "patch-package && node tools/patch-nyx-player.cjs",
     "server": "hexo server",
-    "test": "node tests/reading-index-filter.test.js && node tests/bibliography.test.js && node tests/audio.test.js",
+    "test": "node tests/reading-index-filter.test.js && node tests/bibliography.test.js && node tests/audio.test.js && node tests/pending.test.js",
     "test:toc": "node tests/toc.test.js",
     "test:profile": "node tests/post-history-integration.test.js"
   },
@@ -45,6 +45,7 @@
     "hexo-server": "^3.0.0",
     "hexo-theme-shokax": "^0.5.4",
     "htmlparser2": "3.8.3",
+    "js-yaml": "^4.1.0",
     "nyx-player": "^0.1.1",
     "sharp": "0.35.6",
     "shokax-uikit": "0.0.5"
