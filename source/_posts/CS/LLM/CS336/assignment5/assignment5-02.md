@@ -1,28 +1,39 @@
 ---
-title: CS336 05.2 -- RL Engine 中的多卡训推问题
-date: 2026-10-26
-updated: 2026-10-26
+title: CS336 05.2 -- Dr.GRPO
+description: GRPO中的归一化操作对于Advantage 的放大作用
+date: 2026-10-30
+updated: 2026-11-04
 categories: LLM
-tag: [LLM,RL,CS336]
-description: Assignment 5 实践中的RL搭建记录
-cover: picture/tomoyo1.jpg
+tag: [RL,LLM]
+cover: picture/kurumi1.jpg
 ---
+# 组内 Reward 归一化
+<!-- Test -->
+原始GRPO中的组内Reward 存在的问题{% post_link CS/AI/RL/verl/verl02 代码 %}
+$$
+R_t \Longrightarrow \hat A_t = \frac{R_t - \bar R_g}{\sigma_g+\varepsilon}
+$$
 
-# 训练一 -- 基于 Qwen3.5-4B-Base H20单卡的 GSM8K math RL
+Dr.GRPO 中去掉了$A_t$的归一化分母
+$$
+\tilde A_t = R_t-  \bar R_g
+$$
 
-在 Assignment5 的GRPO/PPO 的基础上进行后训练，使用Qwen3.5-4B-Base 的模型。Rollout 基于 VLLM 推理加速。
+二元奖励下 $R = \left\{0,1\right\}$近似两点分布, 期望为 $\sigma_R^2 = p(1-p)$
+$$
+\tilde A_t = \frac{\hat A_t}{\sigma_{R,g}}\approx \frac{\hat A_t}{\sqrt{p(1-p)}}
+$$
 
-DeepseekMath 论文中的实现设置训练:
-| 项目 | 配置 |
-| --- | --- |
-|GSM8K + MATH CoT 数据| 1 |
-|Training Batch Size|1024|
-|训练集大小|144K|
-
-
-一个题目Rollout 64 次，每一个Batch 65536个回答,理论上一个Epoch 训练: 144K* 65536= 9.2M 次
-
-SFT执行841 steps, 共6726条训练样本
+这会导致构建组内的advantage呈现靠近均值低，远离均值高的现象
 
 
-# 训练二 -- 基于 Qwen3.5-9B-Base H20双卡的 GSM8K math RL
+# 回答长度归一化
+
+Dr.GRPO 考虑将每一个回答的长度均值的改为整体的最大回答长度的均值
+$$
+L_{GRPO}= -\frac{1}{G}\sum_{i=1}^G \frac{1}{T_i}\sum_{t=1}^{T_i}\ell_{i,t}^{obj}\longrightarrow L_{Dr.GRPO}= -\frac{1}{GT_{max}}\sum_{i=1}^G \sum_{t=1}^{T_i}\ell_{i,t}^{obj}
+$$
+
+避免每一个回答都基于长度计算均值可以降低回答的长度对于每一个token的反向传播的直接缩放
+
+
