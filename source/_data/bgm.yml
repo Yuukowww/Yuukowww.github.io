@@ -16,7 +16,7 @@
 
 - name: Like A Star
   artist: "Youngso Kim"
-  src: "https://files.yuuko.site/music/like_a_star/Like_A_Star.mp3"
+  url: "https://files.yuuko.site/music/like_a_star/Like_A_Star.mp3"
   pic: "https://files.yuuko.site/music/like_a_star/Like_A_Star.jpg"
   lrc: "https://files.yuuko.site/music/like_a_star/Like_A_Star.lrc"
 
