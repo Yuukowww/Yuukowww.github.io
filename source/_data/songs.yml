@@ -1,0 +1,21 @@
+# {% song qingge %}
+
+qingge:
+  title: 情歌
+  artist: 梁静茹
+  src: https://files.yuuko.site/music/情歌/情歌.mp3
+  cover: https://files.yuuko.site/music/情歌/情歌.jpg
+
+
+yesido:
+  title: Yes, I Do
+  artist: Safehse
+  src: https://files.yuuko.site/music/yes_i_do/Yes, I Do.mp3
+  cover: https://files.yuuko.site/music/yes_i_do/Yes, I Do.jpg
+
+likeastar:
+  title: Like A Star
+  artist: Youngso Kim
+  src: https://files.yuuko.site/music/like_a_star/Like A Star.mp3
+  cover: https://files.yuuko.site/music/like_a_star/Like A Star.jpg
+

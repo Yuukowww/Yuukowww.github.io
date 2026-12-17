@@ -7,7 +7,16 @@ const pug = require("pug");
 const { JSDOM } = require("jsdom");
 const { normalizeTracks } = require("../scripts/generators/audio");
 
+const { renderSong } = require("../scripts/tags/song");
+
 async function main() {
+  const song = { title: "Test <曲>", artist: "A & B", src: "/audio/song.mp3", cover: "https://example.org/cover.jpg", lrc: "hidden.lrc" };
+  assert.throws(() => renderSong({}, "unknown"), /unknown/);
+  for (const cover of ["javascript:alert(1)", "//bad.test", ""]) {
+    assert.throws(() => renderSong({ demo: { ...song, cover } }, "demo"), /cover/);
+  }
+  const embed = renderSong({ demo: song }, "demo", "/blog/");
+  assert.ok(!embed.includes("hidden.lrc"));
   assert.deepEqual(normalizeTracks([]), []);
   assert.throws(() => normalizeTracks({}), /列表/);
   for (const src of ["javascript:alert(1)", "//example.com/music.mp3", "missing.mp3"]) {
@@ -20,7 +29,7 @@ async function main() {
   const template = readFileSync(join(__dirname, "../templates/performances.pug"), "utf8")
     .replace(/^extends page.pug\s+block content\n/, "").replace(/^ {4}/gm, "");
   const html = pug.render(template, { page: { tracks }, url_for: (url) => url });
-  const dom = new JSDOM(html, { runScripts: "outside-only", url: "https://yuuko.site/audio/" });
+  const dom = new JSDOM(html + embed, { runScripts: "outside-only", url: "https://yuuko.site/audio/" });
   const { window } = dom;
   const { document } = window;
   const media = window.HTMLMediaElement.prototype;
@@ -47,7 +56,16 @@ async function main() {
   const buttons = cards.map((card) => card.querySelector("button"));
   assert.equal(cards[0].querySelector("h2").textContent, "第一首 <练习>");
   assert.equal(document.querySelector("audio"), null, "initial load must not create/request audio");
-  assert.equal(document.querySelector("img"), null);
+  assert.equal(document.querySelector(".performances img"), null);
+  const card = document.querySelector(".song-card");
+  assert.equal(card.querySelector(".performance-title").textContent, song.title);
+  assert.equal(card.querySelector(".performance-meta").textContent, song.artist);
+  assert.equal(card.querySelector("img").src, song.cover);
+  card.querySelector("button").click();
+  assert.equal(document.querySelector("audio").src, "https://yuuko.site/blog/audio/song.mp3");
+  assert.equal(document.querySelector("audio").paused, false);
+  card.querySelector("button").click();
+  assert.equal(document.querySelector("audio").paused, true);
 
   cards[0].click();
   const audio = document.querySelector("audio");

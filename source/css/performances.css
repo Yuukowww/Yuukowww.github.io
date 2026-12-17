@@ -16,3 +16,30 @@
 .performance-status { margin: .5rem 0 0; font-size: .85rem; color: var(--grey-6); }
 .performance-status:empty { display: none; }
 @media (max-width: 480px) { .performances { padding: 1rem; } .performance-card { padding: 1rem; } .performance-timeline { gap: .5rem; } }
+
+.song-card {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 14vw, 5rem) minmax(0, 1fr) 2.8rem;
+  align-items: center;
+  gap: .75rem 1rem;
+  max-width: 34rem;
+  margin: 1.25rem auto;
+  padding: 1rem;
+  text-align: left;
+  line-height: 1.4;
+}
+.song-card .song-cover {
+  overflow: hidden;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0;
+  padding: 0;
+  border-radius: .55rem;
+  pointer-events: none;
+}
+.song-card .song-info { overflow-wrap: anywhere; }
+.song-card .performance-toggle { width: 2.8rem; }
+.song-card .performance-timeline, .song-card .performance-status { grid-column: 1 / -1; margin: 0; }
+.song-card .performance-seek { min-height: 1.25rem; margin: 0; padding: 0; }
