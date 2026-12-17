@@ -1,4 +1,4 @@
 # 相对于 source/_posts/ 的路径，包含扩展名，区分大小写。
 
 pending:
-  # - "CS/408/OS/内存管理.md"
+  - math/Optimation/lagrange.md
