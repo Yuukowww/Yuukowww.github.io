@@ -1,9 +1,36 @@
 "use strict";
 
 const { createHash } = require("node:crypto");
+const { setTimeout: delay } = require("node:timers/promises");
 
 const assetExtensions = { url: ".mp3", pic: ".jpg", lrc: ".lrc" };
 const pngSignature = Buffer.from("89504e470d0a1a0a", "hex");
+
+async function download(url, log) {
+  for (let attempt = 1; ; attempt++) {
+    let retryable = true;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      if (!response.ok) {
+        const { status } = response;
+        retryable = status === 408 || status === 429 || status >= 500;
+        await response.body?.cancel();
+        throw new Error(`HTTP ${status}`);
+      }
+      const data = Buffer.from(await response.arrayBuffer());
+      if (!data.length) throw new Error("文件为空");
+      return data;
+    } catch (error) {
+      if (!retryable || attempt >= 3) throw error;
+      log.warn(`背景音乐下载失败，准备重试 (${attempt}/2) ${url.href} — ${describe(error)}`);
+      await delay(attempt * 1000);
+    }
+  }
+}
+
+function describe(error) {
+  return [error.message, error.cause?.code, error.cause?.message].filter(Boolean).join(" ");
+}
 
 hexo.extend.generator.register("bgm", async function (locals) {
   const tracks = locals.data.bgm;
@@ -39,10 +66,7 @@ hexo.extend.generator.register("bgm", async function (locals) {
   for (const asset of assets.values()) {
     const { url, field, extension } = asset;
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      let data = Buffer.from(await response.arrayBuffer());
-      if (data.length === 0) throw new Error("文件为空");
+      let data = await download(url, this.log);
 
       if (field === "lrc") {
         // Nyx expects each non-empty line to start with an LRC timestamp.
@@ -58,7 +82,7 @@ hexo.extend.generator.register("bgm", async function (locals) {
       asset.path = this.config.root + path;
       routes.push({ path, data });
     } catch (error) {
-      throw new Error(`下载背景音乐资源失败 ${url.href}`, { cause: error });
+      throw new Error(`下载背景音乐资源失败 ${url.href} — ${describe(error)}`, { cause: error });
     }
   }
   const songs = playlist.map(({ name, artist, url, pic, lrc }) => ({

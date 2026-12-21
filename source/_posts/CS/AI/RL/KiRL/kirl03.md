@@ -117,6 +117,34 @@ $$
 
 [@mei2026coralcostefficientmultillmserving]
 
+### Roofline Model
+
+Roofline Model 用于分析计算瓶颈。
+
+定义算术强度为平均搬运了1B, 会发生多少FLOPS运算
+$$
+I = \frac{F}{D}
+$$
+
+最小计算开销为
+$$
+T_{ComputeMin} = \frac{F}{P_{peak}}
+$$
+最小搬运开销为
+$$
+T_{MemoryMin} = \frac{D}{B_{mem}}
+$$
+
+那么一个步的最小时间为
+$$
+T_{min} = \max \left(\frac{F}{P_{peak}},\frac{D}{B_{mem}}\right)
+$$
+
+实际的计算FLOP上限是考虑计算上限和搬运上限的综合上限
+$$
+P_{true} = \frac{F}{T_{min}} = \min\left(P_{peak}, I B_{mem}\right)
+$$
+
 
 
 # 方案
