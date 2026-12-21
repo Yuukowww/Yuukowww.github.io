@@ -55,6 +55,25 @@ $$
 
 ![hessian](/picture/lagrange/hessian_optimal.png)
 
+
+## 正则水平集定理
+
+对于光滑映射
+$$
+F:\mathcal{M}^n\to \mathcal{N}^m
+$$
+在一点 $p\in \mathcal{M}$ 上
+$$
+\mathrm{d}F_p:T_p\mathcal{M}\to T_{F(p)}\mathcal{N}
+$$
+
+当
+$$
+\mathrm{rank}(\mathrm{d}F_p) = m
+$$
+时 ，$p$ 为 $F$ 的正则点
+
+
 # Lagrange 乘数法
 
 Hessian约束是无边界的约束

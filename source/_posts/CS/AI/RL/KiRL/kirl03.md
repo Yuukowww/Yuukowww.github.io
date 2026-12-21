@@ -4,7 +4,7 @@ date: 2026-12-12
 updated: 2026-12-12
 categories: RL
 tag: [RL,RL Framework,KiRL]
-description: 双卡A800的RL实验的训推Nsight Profile 分析以及推理负载均衡方式
+description: 记录双卡A800的RL实验的训推Nsight Profile 分析以及推理负载均衡方式
 cover: picture/kasuga9.jpg
 ---
 
@@ -27,6 +27,97 @@ cover: picture/kasuga9.jpg
 | 5 | 229, 179, 228, **1024** | **1024**, 231, **1024**, 216 | 39.50 s | **41.53 s** |
 
 在Step3 出现了 Rank0输出2250tokens， 但Rank1只输出了526 tokens
+
+## 当前的推理拓扑
+
+```mermaid
+flowchart TB
+    P[Global Prompt Batch<br/>8 Prompts × 4 Trajectories]
+    P --> S[Rank 0 · Slot Scheduler]
+    S --> Q[Global Pending Queue<br/>32 Requests]
+
+    subgraph GPU0["GPU 0"]
+        W0[vLLM Worker 0]
+        P0[Prefill]
+        K0[KV Cache / GDN State]
+        D0[Decode]
+        W0 --> P0 --> K0 --> D0
+        D0 --> K0
+    end
+
+    subgraph GPU1["GPU 1"]
+        W1[vLLM Worker 1]
+        P1[Prefill]
+        K1[KV Cache / GDN State]
+        D1[Decode]
+        W1 --> P1 --> K1 --> D1
+        D1 --> K1
+    end
+
+    subgraph GPU2["GPU 2"]
+        W2[vLLM Worker 2]
+        P2[Prefill]
+        K2[KV Cache / GDN State]
+        D2[Decode]
+        W2 --> P2 --> K2 --> D2
+        D2 --> K2
+    end
+
+    subgraph GPU3["GPU 3"]
+        W3[vLLM Worker 3]
+        P3[Prefill]
+        K3[KV Cache / GDN State]
+        D3[Decode]
+        W3 --> P3 --> K3 --> D3
+        D3 --> K3
+    end
+
+    Q --> W0
+    Q --> W1
+    Q --> W2
+    Q --> W3
+
+    style S fill:#bfdbfe,color:#172554
+    style P0 fill:#fde68a,color:#172554
+    style P1 fill:#fde68a,color:#172554
+    style P2 fill:#fde68a,color:#172554
+    style P3 fill:#fde68a,color:#172554
+    style D0 fill:#bbf7d0,color:#14532d
+    style D1 fill:#bbf7d0,color:#14532d
+    style D2 fill:#bbf7d0,color:#14532d
+    style D3 fill:#bbf7d0,color:#14532d
+```
+
+四卡 PD融合，分别推理(DP=4,TP=1,PP=1),每一张卡有四个slot，单个prompt 在推理时在单卡中单独prefill-decode
+
+## PD分离
+
+推理中 Prefill 实现了prompt的前向计算并存储KV，比如对于一个Query:
+> What is the capital of China?
+
+Prefill 阶段输入的6个token，embedding 后为 $X\in \mathbb R^{6\times h}$ 与$W_Q, W_K, W_V$ 相乘，并存储KV, 这其中发生了的是单步的矩阵乘法 $\mathbb{R}^{6\times r}\times \mathbb{R}^{r\times r}$，因此Prefill是计算密集型的任务。
+
+Decode 阶段将每一个token embed后计算 $\mathbb R^{1\times r}\times \mathbb{R}^{r\times r}$ 的乘法, predict的新kv 值也存入KV Cache并进行下一个token的predict
+
+对于 Qwen3.5-4B, $h=2560$,
+- 单步Prefill 阶段 $X\in \mathbb R^{6\times h}, W\in\mathbb R^{h\times h}$, 总共的FLOPS
+$$
+F_{prefill} = 3\times 2\times 6\times h^2 = 235.9 \text{MFLOPs}
+$$
+
+- 单步Decode 阶段
+$$
+F_{decode} = 3\times 2\times h^2 = 39.3 \text{MFLOPs}
+$$
+
+
+
+
+### 异构PD分离的测试
+
+[@mei2026coralcostefficientmultillmserving]
+
+
 
 # 方案
 
