@@ -2,9 +2,9 @@
 title: Encoder-Decoder structure with Information Measures
 date: 2026-07-04
 updated: 2026-07-04
-categories: LLM
+categories: [AI, Machine Learning]
 description: Encoder-Decoder架构的表征学习，信息损失的互信息量化
-tag: [Representation Learning, Encoder-Decoder Structure]
+tags: [Representation Learning, Encoder-Decoder Structure, 信息论]
 cover: picture/shinku3.jpg
 tikzjax: true
 ---

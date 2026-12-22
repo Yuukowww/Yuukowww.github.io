@@ -2,8 +2,8 @@
 title: Ozaki Scheme II：用 INT8 Tensor Core 模拟高精度 GEMM
 date: 2026-10-20
 updated: 2026-10-20
-categories: MLsys
-tag: [GEMM, Tensor Core, 数值计算, CRT]
+categories: [MLSys, Computing]
+tags: [GEMM, Tensor Core, 数值计算, CRT]
 description: 基于 CRT 的高精度 GEMM 模拟，以及精度、浮点取模与数据转换问题。
 math: true
 cover: picture/Denia5.jpg

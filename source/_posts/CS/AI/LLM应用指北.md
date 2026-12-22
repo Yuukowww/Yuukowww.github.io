@@ -1,8 +1,9 @@
 ---
 title: LLM应用指北
 date: 2026-03-23
-tag: [LLM, 日常工作]
-categories: AI
+updated: 2026-05-19 14:24:44.973
+tags: [LLM, 日常工作]
+categories: Toolbox
 description: 关于市面上的生成式AI的使用攻略
 ---
 

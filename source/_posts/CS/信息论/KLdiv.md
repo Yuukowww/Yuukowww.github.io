@@ -2,8 +2,8 @@
 title: KL散度、最大似然估计和VAE
 date: 2026-09-14
 updated: 2026-09-14
-categories: information
-tag: [AI,概率论,信息论]
+categories: [Math, Information Theory]
+tags: [AI, 概率论, 信息论, VAE, MLE]
 description: KL散度及概率论背景
 cover: picture/yuuko3.jpg
 ---

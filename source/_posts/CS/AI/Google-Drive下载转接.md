@@ -3,8 +3,8 @@ title: Google Drive 下载转接
 date: 2026-02-21
 updated: 2026-02-21
 description: 用 Google Colab 和 Google Drive 转接 Figshare、Zenodo 等外网学术文件下载
-tag: 日常工作
-categories: AI
+tags: [日常工作]
+categories: Toolbox
 cover: picture/ginka1.jpg
 ---
 

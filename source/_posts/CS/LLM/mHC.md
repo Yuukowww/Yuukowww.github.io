@@ -3,7 +3,8 @@ title: From ResNet to mHC
 date: 2026-05-23
 updated: 2026-06-14
 description: LLM的信息流范式
-categories: LLM
+categories: [AI, LLM]
+tags: [架构, Residual Connection]
 math: true
 cover: picture/miku4.jpg
 ---

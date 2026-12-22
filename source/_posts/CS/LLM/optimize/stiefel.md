@@ -1,7 +1,7 @@
 ---
 title: Stiefel 流形
-categories: AI
-tag: [Geometry,Optimizer,AI]
+categories: [Math, Geometry]
+tags: [Geometry, Optimizer, AI, Manifold, Optimization, Muon, Deep Learning]
 date: 2026-09-14
 updated: 2026-09-23
 description: Stiefel流形的性质，及其在优化器与训练动力学中的应用

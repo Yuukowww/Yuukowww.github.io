@@ -2,9 +2,9 @@
 title: MoE -- Mixture of experts
 date: 2026-06-01
 updated: 2026-06-21
-categories: LLM
+categories: [AI, LLM]
 description: 混合专家模型
-tag: [架构]
+tags: [架构, MoE, LLM]
 cover: picture/kanade1.jpg
 ---
 

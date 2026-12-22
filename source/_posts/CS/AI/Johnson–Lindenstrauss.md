@@ -2,7 +2,9 @@
 title: Johnson–Lindenstrauss 引理
 description: 数据压缩与降维
 date: 2026-02-15
-categories: 数据处理
+updated: 2026-09-25 09:33:44.484
+categories: [Math, Probability]
+tags: [Random Projection, 机器学习]
 tikzjax: true
 math: true
 ---

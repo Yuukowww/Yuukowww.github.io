@@ -2,8 +2,8 @@
 title: CS336 01.3 Assignment1 BPE-tokenizer
 date: 2026-06-12
 updated: 2026-10-26
-categories: LLM
-tag: [LLM,CS336]
+categories: [AI, LLM]
+tags: [LLM, CS336, BPE]
 description: CS336 作业1中关于Tokenizer的学习记录
 cover: picture/isekaijoucho1.jpg
 ---

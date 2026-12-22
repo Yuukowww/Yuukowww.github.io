@@ -1,8 +1,10 @@
 ---
 title: mup -- 小样本参数迁移
 date: 2026-05-07
+updated: 2026-05-26 09:01:36.244
 description: 小参数模型实验与Scaling up的超参数稳定性
-categories: LLM
+categories: [AI, Deep Learning]
+tags: [LLM, Training Dynamics]
 math: true
 cover: picture/asuna2.jpg
 ---

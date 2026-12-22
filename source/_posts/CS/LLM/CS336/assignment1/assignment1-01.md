@@ -3,8 +3,8 @@ title: CS336 01.2 Assignment1 -- Building a Transformer LM
 date: 2026-06-07
 updated: 2026-10-26
 description: CS336作业1Record
-categories: LLM
-tag: [LLM,CS336]
+categories: [AI, LLM]
+tags: [LLM, CS336]
 cover: picture/azusa1.png
 ---
 

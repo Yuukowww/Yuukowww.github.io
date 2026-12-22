@@ -1,7 +1,7 @@
 ---
 title: KVCache 和 Mooncake
-categories: LLM
-tag: [LLM,MLsys]
+categories: [MLSys, Inference]
+tags: [LLM, MLSys, KV Cache]
 date: 2026-11-19
 updated: 2026-11-19
 description: KV Cache 形成原理，时间局部性和空间局部性优势和实现

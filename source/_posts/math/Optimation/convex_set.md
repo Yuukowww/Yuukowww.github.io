@@ -2,8 +2,8 @@
 title: 凸集
 date: 2026-07-15
 updated: 2026-07-15
-categories: convex geometry
-tag: [convex geometry,optimation]
+categories: [Math, Optimization]
+tags: [convex geometry, Optimization]
 description: 凸几何入门
 cover: picture/miku5.jpeg
 ---

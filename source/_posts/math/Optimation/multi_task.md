@@ -2,8 +2,8 @@
 title: 多任务优化与帕累托最优
 date: 2026-08-11
 updated: 2026-08-29
-categories: optimation
-tag: [convex geometry,optimation]
+categories: [Math, Optimization]
+tags: [convex geometry, Optimization, Multi-task Learning, Pareto]
 description: 多任务最优化
 cover: picture/mutsumi1.png
 ---

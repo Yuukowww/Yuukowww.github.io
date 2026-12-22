@@ -2,8 +2,8 @@
 title: 拉格朗日乘数法和松弛化
 date: 2026-12-10
 updated: 2026-12-10
-categories: convex geometry
-tag: [convex geometry,optimation]
+categories: [Math, Optimization]
+tags: [convex geometry, Optimization, KKT]
 description: 从Hessian极值判定到KKT条件
 cover: picture/kasuga8.png
 ---

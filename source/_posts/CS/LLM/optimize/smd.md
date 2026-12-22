@@ -3,7 +3,8 @@ title: Spherical motion dynamic -- 球面动力学
 date: 2026-05-17
 updated: 2026-08-24
 description: Weight Decay 约束下优化器训练的梯度模稳定性与线性收敛性，以及角度更新量的线性稳定性
-categories: LLM
+categories: [AI, Deep Learning]
+tags: [Optimization, Training Dynamics]
 math: true
 cover: picture/kasuga3.jpg
 ---

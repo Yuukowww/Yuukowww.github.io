@@ -2,8 +2,8 @@
 title: φ - Balancing for Mixture-of-Experts Training
 date: 2026-07-26
 updated: 2026-07-26
-categories: LLM
-tag: [MoE, LLM]
+categories: [AI, LLM]
+tags: [MoE, LLM]
 description: 凸几何优化与专家负载均衡
 cover: picture/koi1.jpeg
 ---

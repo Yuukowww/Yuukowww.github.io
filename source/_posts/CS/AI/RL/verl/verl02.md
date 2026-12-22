@@ -2,8 +2,8 @@
 title: verl 02 -- Verl 的基本算法实现
 date: 2026-10-21
 updated: 2026-11-28
-categories: RL
-tag: [RL,RL Framework,verl]
+categories: [MLSys, RL Infrastructure]
+tags: [RL, RL Framework, verl, GRPO, GAE]
 description: verl的底层实现 -- GRPO、GAE等算法
 cover: picture/kanade3.jpg
 ---

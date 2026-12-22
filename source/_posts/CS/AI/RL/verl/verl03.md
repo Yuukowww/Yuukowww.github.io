@@ -2,8 +2,8 @@
 title: verl 03 -- verl async trainer 的训练生命周期管理
 date: 2026-12-10
 updated: 2026-12-10
-categories: RL
-tag: [RL,RL framework,verl]
+categories: [MLSys, RL Infrastructure]
+tags: [RL, RL Framework, verl]
 description: Async Trainer 的相关组件以及训练周期循环方式
 cover: picture/sakiko1.jpg
 ---

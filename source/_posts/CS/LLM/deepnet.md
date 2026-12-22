@@ -2,7 +2,8 @@
 title: DeepNet
 date: 2026-05-24
 updated: 2026-05-31
-categories: LLM
+categories: [AI, LLM]
+tags: [Transformer, Training Dynamics]
 description: Post-LN/Pre-LN的性能研究与极深 Transformer 的归一化函数设计
 cover: picture/Kanami1.png
 math: true

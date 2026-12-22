@@ -3,7 +3,8 @@ title: Markov 过程
 description: RL基本概念与Markov过程
 date: 2026-02-24
 updated: 2026-10-17
-categories: 强化学习
+categories: [AI, RL]
+tags: [MDP, Bellman Equation]
 tikzjax: true
 math: true
 cover: picture/miku2.png

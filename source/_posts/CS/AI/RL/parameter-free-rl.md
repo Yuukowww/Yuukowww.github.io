@@ -1,9 +1,9 @@
 ---
 title: JitRL -- 无参数后训练
-categories: RL
+categories: [AI, RL]
 date: 2026-11-04
 updated: 2026-11-04
-tag: [LLM,RL,Parameter-free]
+tags: [LLM, RL, Parameter-free, Post-training]
 description: 静态权重下的 Parameter-free RL
 cover: picture/kanade4.jpg
 ---

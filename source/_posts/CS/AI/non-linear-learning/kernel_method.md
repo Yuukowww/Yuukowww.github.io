@@ -3,8 +3,8 @@ title: Kernel Method
 date: 2026-07-22
 updated: 2026-07-24
 description: 核学习与线性表示
-categories: LLM
-tag: [kernel method, Representation Learning]
+categories: [AI, Machine Learning]
+tags: [kernel method, Representation Learning, RKHS, Functional Analysis]
 cover: picture/asuna3.jpg
 ---
 

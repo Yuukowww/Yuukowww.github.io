@@ -2,8 +2,8 @@
 title: CS336 05.1 -- 强化学习算法的数学基础
 date: 2026-10-05
 updated: 2026-10-29
-categories: LLM
-tag: [LLM,RL,CS336]
+categories: [AI, RL]
+tags: [LLM, RL, CS336, PPO, GRPO]
 description: Assignment 5 强化学习, 围绕 PPO、GRPO和math RL
 cover: picture/mika1.jpg
 ---

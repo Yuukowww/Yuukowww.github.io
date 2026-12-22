@@ -2,8 +2,8 @@
 title: KiRL 开发日记03 -- 跨卡推理负载均衡
 date: 2026-12-12
 updated: 2026-12-12
-categories: RL
-tag: [RL,RL Framework,KiRL]
+categories: [MLSys, RL Infrastructure]
+tags: [RL, RL Framework, KiRL, 负载均衡]
 description: 记录双卡A800的RL实验的训推Nsight Profile 分析以及推理负载均衡方式
 cover: picture/kasuga9.jpg
 ---

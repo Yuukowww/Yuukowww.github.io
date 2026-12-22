@@ -2,8 +2,8 @@
 title: Infra -- Nvidia计算单元和CUDA
 date: 2026-12-07
 updated: 2026-12-07
-categories: Infra
-tag: [Infra]
+categories: [MLSys, Computing]
+tags: [Infra, CUDA]
 description: GEMM, Nvidia 计算卡的架构以及CUDA的相关库
 cover: picture/chisa1.jpg
 ---
