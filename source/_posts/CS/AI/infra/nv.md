@@ -37,4 +37,45 @@ CUDA提供的低级管理API
 - `__pipeline_wait_prior()` -- 等待数据
 
 
+# GEMM
+
+## Ada 和 Blackwell 的sm 内寄存器的数量以及线程计算的寄存器分配
+
+RTX 4060 和 Pro 6000 Blackwell 的单个sm 有$2^{16}$ 个寄存器，每一个寄存器大小为 $4B$ 最大存放 `FP32` 或者 `int`  的值
+
+单个Tile 处理的理论大小受限于单个thread的寄存器分配大小
+
+对于一个 $4\times 4$ 的tile， 它所需的寄存器
+$$
+4\times 4+ 8 =24
+$$
+
+
+## GEMM 的数据搬运，计算和写回
+
+原始张量存放在 Global Memory, 首先需要搬运到
+
+
+### Double Buffer
+
+![gemm_timeline](picture/infra/nv/GEMM-Timeline.png)
+
+Double Buffer 的理论模型和计组中的双缓冲区概念模型是相似的，通过一个缓冲区存储数据搬运的块，一个缓冲区用于实际的张量运算，从而提高流水线的利用率
+
+单次迭代的时间占用为搬运和计算的总时间开销的总和
+$$
+T = T_{load} + T_{compute}
+$$
+
+理想情况下，load和 compute两段通过缓冲区overlay, 满足
+$$
+T' = \max (T_{load},T_{compute})
+$$
+
+
+
+
+
+
+
 
