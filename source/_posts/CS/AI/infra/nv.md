@@ -53,12 +53,30 @@ $$
 
 ## GEMM 的数据搬运，计算和写回
 
-原始张量存放在 Global Memory, 首先需要搬运到
+以分块 GEMM 为例，线程块将 A、B 的分块从全局显存搬到共享内存，线程再将操作数读入寄存器。沿 K 维逐块计算时，部分和保留在累加寄存器中，最后通过 Epilogue 将结果写回全局显存。
 
+```mermaid
+%%{init: {"flowchart": {"curve": "linear", "rankSpacing": 24, "padding": 10}}}%%
+flowchart TD
+    input["全局显存 · A、B（HBM / GDDR）"] --> l2["L2 Cache"]
+    l2 -->|"cp.async / TMA"| shared["共享内存 · Shared Memory"]
+    shared -->|"ldmatrix / LDS"| regs["操作数寄存器 · Register File"]
+    regs -->|"FMA / MMA"| compute["CUDA Core / Tensor Core"]
+    compute --> acc["累加寄存器 · Accumulator"]
+    acc -->|"部分和"| compute
+    acc -->|"Epilogue"| output["全局显存 · 写回结果"]
+
+    classDef memory fill:#e8f2ff,stroke:#3972b5,color:#163d6a
+    classDef arithmetic fill:#fff2da,stroke:#bf781e,color:#734009
+    classDef result fill:#e2f6ee,stroke:#22866a,color:#135744
+    class input,l2,shared,regs memory
+    class compute,acc arithmetic
+    class output result
+```
 
 ### Double Buffer
 
-![gemm_timeline](picture/infra/nv/GEMM-Timeline.png)
+![GEMM 双缓冲的数据搬运与计算时间线](/picture/infra/nv/GEMM-Timeline.png)
 
 Double Buffer 的理论模型和计组中的双缓冲区概念模型是相似的，通过一个缓冲区存储数据搬运的块，一个缓冲区用于实际的张量运算，从而提高流水线的利用率
 
