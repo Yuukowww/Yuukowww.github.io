@@ -17,9 +17,36 @@ Nvidia GPU计算单元
     - Shared Memory 共享内存
     - L1/L2 Cache
 
-SM外部可调用编址空间 HBM
+SM共享计算卡内的 Global Memory, SM内有私有的 Shared Memory, cache 和 registor
 
-线程组warp通过SIMT(共享指令处理不同数据)的方式并行计算，一个wrap包含32条线程
+
+
+线程块是实现相似的计算逻辑的一系列线程的块，thread block 是线程实现协作和管理的基本单位，SM是其实现的硬件base, warp是线程块的进一步的细分单元，是计算实现的最小单位, 通过SIMT(共享指令处理不同数据)的方式并行计算，一个warp包含32条线程
+
+warp 是编译时由 CUDA runtime 或者硬件自动创建的
+
+```cuda
+// 一维的block
+// kernel创建了 1个grid, 每一个grid中有128个线程， 因此有4个warp
+my_kernel<<<1,128>>>();
+
+```
+
+线程块可以创建为一维、二维和三维索引的线程块
+```cuda
+dim3 block1(256);
+
+dim3 block2(16,16);
+
+dim3 block3(16,16,1);
+```
+
+线程块的index实际仍然是一维连续存储的数组，但是不同维度的thread block的三维idx在指向线程时会自动flat，便于张量计算
+
+
+
+
+
 
 
 ## 数据搬运

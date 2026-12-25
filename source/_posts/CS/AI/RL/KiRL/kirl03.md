@@ -9,7 +9,7 @@ cover: picture/kasuga9.jpg
 ---
 
 # 实验
-在上次双卡实验中，因为训练权重分发通过`torch.save``torch.load`经由CPU中转，这导致了巨大的IO时间开销。通过CUDA IPC在卡内的FSDP进程和vLLM进程直接通信，直接减少了中间的通信时延，权重的同步时间从约45.49 秒降低到 0.71 秒。
+在上次双卡实验中，因为训练权重分发通过`torch.save`,`torch.load`经由CPU中转，这导致了巨大的IO时间开销。通过CUDA IPC在卡内的FSDP进程和vLLM进程直接通信，直接减少了中间的通信时延，权重的同步时间从约45.49 秒降低到 0.71 秒。
 
 
 添加了 Nsight NVTX Profiler后，再次进行了双卡A800 RL的实验，实验同时改动了单卡，实验发现更换A800后的单卡rollout的耗时明显提高，并出现了单卡持续等待的情况
