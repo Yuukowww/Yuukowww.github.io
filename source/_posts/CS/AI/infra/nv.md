@@ -24,7 +24,7 @@ SM共享计算卡内的 Global Memory, SM内有私有的 Shared Memory, cache �
 
 warp 是编译时由 CUDA runtime 或者硬件自动创建的
 
-```cuda
+```cpp
 // 一维的block
 // kernel创建了 1个grid, 每一个grid中有128个线程， 因此有4个warp
 my_kernel<<<1,128>>>();
@@ -34,7 +34,7 @@ my_kernel<<<1,128>>>();
 
 
 线程块可以创建为一维、二维和三维索引的线程块
-```cuda
+```cpp
 dim3 block1(256);
 
 dim3 block2(16,16);
