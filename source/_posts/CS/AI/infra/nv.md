@@ -57,6 +57,33 @@ Nvidia 线程的上下文和常见的操作系统的TCB直接由软件维护不�
 Nvidia Volta的SIMT 线程管理模型和 Pre-Volta不同的点在于将 PC 和 S的分配从warp级下降到了线程级，这样每一个线程可以执行不同的指令，比如一个线程可以等待另外一个线程的结果，这样也提高了可执行指令的流水线复杂度。
 
 
+Hopper 和 Blackwell 中，Block 外层还有一层更加大的线程管理单位 Cluster 
+
+![hopper thread](/picture/infra/nv/hopper_thread.png)
+
+Hopper 和 Blackwell 的 thread cluster 内的 thread block 能通过 SM to SM network 实现更加高效的通信，而早期的block 级通信必须通过global memory 转发进行通信，shared memory 的片上聚合带宽通常远远快于 global memory, 通过 thread cluster 的 network 直接转发可以减少线程的通信开销
+
+![hopper cluster](/picture/infra/nv/hopper_cluster_relay.png)
+
+Nvidia线程对象自底而上的模型总结为
+
+- Thread: 和OS的线程一样，单个指令执行的最小单位
+- Warp: 32线程为一组的指令调度单位
+- Block: 以SM为单位的物理资源调度和协作单位
+- Cluster: 跨SM通信的单位
+- Grid: 全局任务调度
+
+Cluster 的私有内存空间是 SMem 间统一编址形成的，通过片上的SM to SM net硬件通信，采取NUMA架构管理内存编地
+
+NUMA(Non-Uniform Memory Access) 每一个SM拥有其私有的地址空间，并通过互联访问其他SM的地址空间，remote SMEM的编址方式是 (高位SM号,SMem) 的二元组地址
+
+
+
+
+
+
+
+
 ## `__syncthreads` 和 `__syncwarp`
 
 `__syncthreads` 是block 级别的线程同步， `__syncwarp` 是 warp 级的线程同步
