@@ -20,8 +20,7 @@ Nvidia GPU计算单元
 SM共享计算卡内的 Global Memory, SM内有私有的 Shared Memory, cache 和 registor
 
 
-
-线程块是实现相似的计算逻辑的一系列线程的块，thread block 是线程实现协作和管理的基本单位，SM是其实现的硬件base, warp是线程块的进一步的细分单元，是计算实现的最小单位, 通过SIMT(共享指令处理不同数据)的方式并行计算，一个warp包含32条线程
+线程块是实现相似的计算逻辑的一系列线程的块，thread block 是线程实现协作和管理的基本单位，SM是其实现的硬件base, 一个SM内可以驻留多个 thread block, warp是线程块的进一步的细分单元，是计算实现的最小单位, 通过SIMT(共享指令处理不同数据)的方式并行计算，一个warp包含32条线程
 
 warp 是编译时由 CUDA runtime 或者硬件自动创建的
 
@@ -31,6 +30,8 @@ warp 是编译时由 CUDA runtime 或者硬件自动创建的
 my_kernel<<<1,128>>>();
 
 ```
+
+
 
 线程块可以创建为一维、二维和三维索引的线程块
 ```cuda
@@ -43,10 +44,24 @@ dim3 block3(16,16,1);
 
 线程块的index实际仍然是一维连续存储的数组，但是不同维度的thread block的三维idx在指向线程时会自动flat，便于张量计算
 
+**线程上下文**
+
+Nvidia 线程的上下文和常见的操作系统的TCB直接由软件维护不同，线程的执行上下文直接由SM的硬件管理
+
+![volta thread](/picture/infra/nv/volta_thread.png)
+
+早于 Volta 的SIMT 线程管理是以 warp为单位管理线程上下文的，32个线程公用一组warp级的线程上下文信息，包括当前的PC，和函数栈S。这说明同一 warp 共享了同一发射的指令，那么当单一线程执行完计算后需要等待同 warp 其他的thread计算完成后才能进行下一个指令或者返回。线程的ALU、寄存器和数据是私有的，否则就无法实现并行计算的功能。
 
 
 
+Nvidia Volta的SIMT 线程管理模型和 Pre-Volta不同的点在于将 PC 和 S的分配从warp级下降到了线程级，这样每一个线程可以执行不同的指令，比如一个线程可以等待另外一个线程的结果，这样也提高了可执行指令的流水线复杂度。
 
+
+## `__syncthreads` 和 `__syncwarp`
+
+`__syncthreads` 是block 级别的线程同步， `__syncwarp` 是 warp 级的线程同步
+
+![syncwarp](/picture/infra/nv/warp_sync.png)
 
 
 ## 数据搬运
@@ -62,6 +77,11 @@ CUDA提供的低级管理API
 - `__pipeline_memcpy_async` -- 异步搬运任务
 - `__pipeline_commit` -- 提交搬运任务
 - `__pipeline_wait_prior()` -- 等待数据
+
+# Parallel Reduction
+
+![parallel_reduction](/picture/infra/parallel_reduction.png)
+
 
 
 # GEMM
