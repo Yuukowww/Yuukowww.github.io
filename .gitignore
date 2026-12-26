@@ -16,3 +16,4 @@ docs/
 AUDIO.md
 AGENTS.md
 .wrangler/
+artifacts/
