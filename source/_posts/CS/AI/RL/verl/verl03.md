@@ -1,6 +1,6 @@
 ---
 title: verl 03 -- HybridFlow verl的系统架构
-date: 2026-11-02
+date: 2026-12-27
 updated: 2026-12-27
 categories: [MLSys, RL Infrastructure]
 tags: [RL, RL Framework, verl]
