@@ -36,7 +36,7 @@ flowchart TB
     C -.->|Update Weights| Critic
 ```
 
-# InstructGPT
+# InstructGPT [@ouyang2022training]
 
 ![instructGPT](/picture/verl/instructGPT.png)
 
@@ -53,7 +53,7 @@ $$
 
 这实际就是二元 Softmax的概率分布，将得分距离映射为二维概率单形，这样能归一化生成0~1的相对误差，作为reward model 的损失函数进行训练
 
-PPO 中需要 Critic Network 用以计算 Advantage. {% post_link CS/LLM/CS336/assignment5-01.md GAE和Advantage的估计 %} 中计算了Advantage 通过return prob 和 critic value 渐进估计 advantage的值
+PPO 中需要 Critic Network 用以计算 Advantage. {% post_link CS/LLM/CS336/assignment5/assignment5-01 GAE和Advantage的估计 %} 中计算了Advantage 通过return prob 和 critic value 渐进估计 advantage的值
 $$
 A_t \approx G_t - V_\phi
 $$
@@ -70,7 +70,7 @@ Critic Network 是在线学习的，根据 $s_i$ 的rollout的 更新 critic net
 
 
 
-# HybridFlow
+# HybridFlow [@Sheng_2025]
 
 HybridFlow 则关注更加具体的内容，如何设计一个controller 作为能统一管理通信，任务管理的控制平面。
 
@@ -81,7 +81,7 @@ HybridFlow 则关注更加具体的内容，如何设计一个controller 作为�
 
 
 
-# AReaL
+# AReaL [@fu2026areallargescaleasynchronousreinforcement]
 
 ![areal](/picture/verl/areal.png)
 
