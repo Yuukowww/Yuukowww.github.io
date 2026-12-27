@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 884" width="1130" height="884" role="img" aria-labelledby="title desc">
+  <title id="title">PPO training loop</title>
+  <desc id="desc">Rollout produces responses and old policy log probabilities. Reference scores determine the KL penalty. Adjusted rewards and critic values feed GAE. Actor and critic updates feed back into the next iteration.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#52647a" d="M0 0L10 5 0 10Z"/></marker>
+    <style>
+      text {font: 20px Arial,sans-serif;fill:#20334b;text-anchor:middle}
+      .model text {font-weight:bold}
+      .actor {fill:#e3efff;stroke:#4781c7}
+      .critic {fill:#e0f6ee;stroke:#289781}
+      .fixed {fill:#f0ebff;stroke:#9176cd}
+      .estimate {fill:#fff1d6;stroke:#d49730}
+      .sync {stroke-dasharray:7 6}
+      .label {font-size:17px;fill:#52647a}
+    </style>
+  </defs>
+  <rect width="1130" height="884" rx="18" fill="#fafbfd"/>
+  <g fill="none" stroke="#52647a" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M565 64V94"/>
+    <path d="M565 146V180"/>
+    <path d="M451 120H160V344"/>
+    <path d="M565 232V250H430V271"/>
+    <path d="M565 232V250H700V271"/>
+    <path d="M565 232V250H970V271"/>
+    <path d="M430 321V344"/>
+    <path d="M700 321V344"/>
+    <path d="M970 321V344"/>
+    <path d="M160 394V458H188"/>
+    <path d="M430 394V458H402"/>
+    <path d="M295 483V549H423"/>
+    <path d="M700 394V501H565V524"/>
+    <path d="M565 574V617"/>
+    <path d="M970 394V642H699"/>
+    <path d="M970 642V714"/>
+    <path d="M565 669V739H860"/>
+    <path d="M565 669V739H295V806"/>
+    <path d="M160 394V738H235V806"/>
+    <path d="M970 764V806"/>
+    <path class="sync" d="M185 831H15V72H493V94"/>
+    <path class="sync" d="M1080 831H1115V296H1080"/>
+  </g>
+  <g fill="#52647a"><circle cx="970" cy="642" r="4"/><circle cx="565" cy="250" r="4"/><circle cx="565" cy="739" r="4"/></g>
+  <text class="label" x="100" y="57">Sync Weights</text>
+  <text class="label" x="1024" y="240">Update Weights</text>
+  <g fill="white" stroke="#a5b5c7" stroke-width="1.8">
+    <rect x="470" y="18" width="190" height="46" rx="23"/>
+    <rect x="415" y="180" width="300" height="52" rx="12"/>
+    <rect x="38" y="344" width="244" height="50" rx="11"/>
+    <rect x="310" y="344" width="240" height="50" rx="11"/>
+    <rect x="590" y="344" width="220" height="50" rx="11"/>
+    <rect x="860" y="344" width="220" height="50" rx="11"/>
+    <rect x="188" y="433" width="214" height="50" rx="11"/>
+    <rect x="423" y="524" width="284" height="50" rx="11"/>
+    <rect x="860" y="714" width="220" height="50" rx="11"/>
+    <rect class="actor" x="451" y="94" width="228" height="52" rx="11"/>
+    <rect class="fixed" x="320" y="271" width="220" height="50" rx="11"/>
+    <rect class="fixed" x="590" y="271" width="220" height="50" rx="11"/>
+    <rect class="critic" x="860" y="271" width="220" height="50" rx="11"/>
+    <rect class="estimate" x="431" y="617" width="268" height="52" rx="11"/>
+    <rect class="actor" x="185" y="806" width="220" height="50" rx="11"/>
+    <rect class="critic" x="860" y="806" width="220" height="50" rx="11"/>
+  </g>
+  <text x="565" y="48">Prompts</text>
+  <text x="565" y="213">Prompts + Responses</text>
+  <text x="160" y="376">Old Policy LogProb</text>
+  <text x="430" y="376">Reference LogProb</text>
+  <text x="700" y="376">Rewards</text>
+  <text x="970" y="376">Values</text>
+  <text x="295" y="465">KL Penalty</text>
+  <text x="565" y="556">KL-adjusted Rewards</text>
+  <text x="970" y="746">Returns</text>
+  <g class="model">
+    <text x="565" y="127">Actor Rollout</text>
+    <text x="430" y="303">Reference</text>
+    <text x="700" y="303">Reward Model</text>
+    <text x="970" y="303">Critic</text>
+    <text x="565" y="650">Advantage (GAE)</text>
+    <text x="295" y="838">Actor Update</text>
+    <text x="970" y="838">Critic Update</text>
+  </g>
+</svg>

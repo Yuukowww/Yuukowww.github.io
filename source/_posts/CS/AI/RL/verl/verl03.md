@@ -10,31 +10,7 @@ cover: picture/chisa2.jpg
 
 整个RL周期需要 推理、训练、Advantage共同决定下一步策略梯度的生成与更新，现有的推理后端如 vLLM、sglang, 训练后段如 Megatron-LM、pytorch FSDP因此，分布式后训练框架主要考虑的是不同的后端之间的分布式调度和性能优化的问题
 
-```mermaid
-flowchart TB
-    P[Prompts] --> R[Actor Rollout]
-    R --> B[Prompts + Responses]
-
-    B --> Ref[Reference] --> LP[Reference LogProb]
-    B --> Critic[Critic] --> V[Values]
-    B --> RM[Reward Model] --> Score[Rewards]
-    R --> Old[Old Policy LogProb]
-
-    Old --> KL[KL Penalty]
-    LP --> KL
-    KL --> Net[KL-adjusted Rewards]
-    Score --> Net
-    Net --> A["Advantage (GAE)"]
-    V --> A
-
-    A --> U[Actor Update]
-    Old --> U
-    A --> T[Returns]
-    V --> T
-    T --> C[Critic Update]
-    U -.->|Sync Weights| R
-    C -.->|Update Weights| Critic
-```
+![PPO 后训练流程，含 Rollout、优势估计与 Actor 和 Critic 的权重更新](/picture/verl/ppo-flow.svg)
 
 # InstructGPT [@ouyang2022training]
 
