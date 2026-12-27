@@ -5,7 +5,7 @@ updated: 2026-12-26
 description: 从GEMM的基本实现到 Transformer Decoder
 categories: [MLSys, Computing]
 tags: [Infra, CUDA, cuOps]
-cover: picture/pachouli1.jpg
+cover: picture/patchouli1.jpg
 ---
 
 # GEMM 优化
