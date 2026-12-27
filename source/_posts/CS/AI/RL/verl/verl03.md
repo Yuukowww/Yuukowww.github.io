@@ -48,6 +48,8 @@ Critic Network 是在线学习的，根据 $s_i$ 的rollout的 更新 critic net
 
 # HybridFlow [@Sheng_2025]
 
+![HybridFlow 的六步 PPO 流程，从 Actor 生成到 Actor 和 Critic 训练](/picture/verl/hybridflow-steps.svg)
+
 HybridFlow 则关注更加具体的内容，如何设计一个controller 作为能统一管理通信，任务管理的控制平面。
 
 ![hybridflow](/picture/verl/hybridflow.png)

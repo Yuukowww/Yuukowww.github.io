@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 664" width="1130" height="664" role="img" aria-labelledby="title desc">
+  <title id="title">HybridFlow · PPO workflow</title>
+  <desc id="desc">Actor generation feeds reward, reference and critic inference. Their outputs determine rewards and advantages for actor and critic training.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#52647a" d="M0 0L10 5 0 10Z"/>
+    </marker>
+    <style>
+      text {font: bold 22px Arial,sans-serif;fill:#20334b;text-anchor:middle}
+      .actor {fill:#e3efff;stroke:#4781c7}
+      .critic {fill:#e0f6ee;stroke:#289781}
+      .fixed {fill:#f0ebff;stroke:#9176cd}
+      .estimate {fill:#fff1d6;stroke:#d49730}
+      .step circle {fill:none;stroke:#20334b;stroke-width:2}
+      .step text {font-size:16px}
+    </style>
+  </defs>
+  <rect width="1130" height="664" rx="18" fill="#fafbfd"/>
+  <g fill="none" stroke="#52647a" stroke-width="2.4" marker-end="url(#arrow)">
+    <path d="M260 82V135"/>
+    <path d="M185 205V301"/>
+    <path d="M260 205V254Q260 266 272 266H553Q565 266 565 278V301"/>
+    <path d="M335 205V224Q335 236 347 236H933Q945 236 945 248V301"/>
+    <path d="M185 371V394Q185 406 197 406H455Q467 406 467 418V434"/>
+    <path d="M565 371V434"/>
+    <path d="M945 371V394Q945 406 933 406H675Q663 406 663 418V434"/>
+    <path d="M490 504V566"/>
+    <path d="M640 504V523Q640 535 652 535H858Q870 535 870 547V566"/>
+  </g>
+  <g stroke-width="1.8">
+    <rect x="165" y="30" width="190" height="52" rx="26" fill="white" stroke="#a5b5c7"/>
+    <rect class="actor" x="100" y="135" width="320" height="70" rx="12"/>
+    <rect class="fixed" x="25" y="301" width="320" height="70" rx="12"/>
+    <rect class="fixed" x="395" y="301" width="340" height="70" rx="12"/>
+    <rect class="critic" x="785" y="301" width="320" height="70" rx="12"/>
+    <rect class="estimate" x="370" y="434" width="390" height="70" rx="12"/>
+    <rect class="actor" x="340" y="566" width="300" height="70" rx="12"/>
+    <rect class="critic" x="720" y="566" width="300" height="70" rx="12"/>
+  </g>
+  <text x="260" y="64" style="font-weight:normal">Prompts</text>
+  <text x="276" y="178">Actor Generation</text>
+  <text x="201" y="344">Reward Inference</text>
+  <text x="581" y="344">Reference Inference</text>
+  <text x="961" y="344">Critic Inference</text>
+  <text x="565" y="477">Reward / GAE / Advantage</text>
+  <text x="506" y="609">Actor Training</text>
+  <text x="886" y="609">Critic Training</text>
+  <g class="step">
+    <g transform="translate(164 170)"><circle r="11"/><text y="6">1</text></g>
+    <g transform="translate(87 336)"><circle r="11"/><text y="6">2</text></g>
+    <g transform="translate(453 336)"><circle r="11"/><text y="6">3</text></g>
+    <g transform="translate(859 336)"><circle r="11"/><text y="6">4</text></g>
+    <g transform="translate(410 601)"><circle r="11"/><text y="6">5</text></g>
+    <g transform="translate(790 601)"><circle r="11"/><text y="6">6</text></g>
+  </g>
+</svg>
