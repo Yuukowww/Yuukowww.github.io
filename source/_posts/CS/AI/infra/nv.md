@@ -19,6 +19,7 @@ Nvidia GPU计算单元
 
 SM共享计算卡内的 Global Memory, SM内有私有的 Shared Memory, cache 和 registor
 
+硬件限制**单个线程最多只能分配255 个寄存器**
 
 线程块是实现相似的计算逻辑的一系列线程的块，thread block 是线程实现协作和管理的基本单位，SM是其实现的硬件base, 一个SM内可以驻留多个 thread block, warp是线程块的进一步的细分单元，是计算实现的最小单位, 通过SIMT(共享指令处理不同数据)的方式并行计算，一个warp包含32条线程
 
@@ -54,10 +55,10 @@ Nvidia 线程的上下文和常见的操作系统的TCB直接由软件维护不�
 
 
 
-Nvidia Volta的SIMT 线程管理模型和 Pre-Volta不同的点在于将 PC 和 S的分配从warp级下降到了线程级，这样每一个线程可以执行不同的指令，比如一个线程可以等待另外一个线程的结果，这样也提高了可执行指令的流水线复杂度。
+Nvidia Volta的SIMT 线程管理模型和 Pre-Volta不同的点在于将 PC 和 S的分配从warp级下降到了线程级，这样每一个线程可以执行不同的指令，比如一个线程可以等待另外一个线程的结果，这样也提高了可执行指令的流水线复杂度和灵活性。
 
 
-Hopper 和 Blackwell 中，Block 外层还有一层更加大的线程管理单位 Cluster 
+Hopper 和 Blackwell 中，Block 外层还有一层更加大的线程管理单位 Cluster
 
 ![hopper thread](/picture/infra/nv/hopper_thread.png)
 
@@ -76,10 +77,6 @@ Nvidia线程对象自底而上的模型总结为
 Cluster 的私有内存空间是 SMem 间统一编址形成的，通过片上的SM to SM net硬件通信，采取NUMA架构管理内存编地
 
 NUMA(Non-Uniform Memory Access) 每一个SM拥有其私有的地址空间，并通过互联访问其他SM的地址空间，remote SMEM的编址方式是 (高位SM号,SMem) 的二元组地址
-
-
-
-
 
 
 
