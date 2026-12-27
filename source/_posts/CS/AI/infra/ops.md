@@ -72,6 +72,11 @@ for (int k = 0; k < 128; k++){
 float4 v = reinterpret_cast<const float4*>(src)[tid];
 ```
 
+在 RTX 4060测试中， `float` 和  `float4` 分别对应指令 `LDG.E` 和 `LDG.E.128`, 后者在延迟增加小于50%的情况下读取四倍的数据量, 整体读取效率提升大于三倍
+
+![ldg latency](/picture/infra/cuops/cuops-LDG-latency.png)
+
+
 ### 线程分配寄存器数目的优化
 
 kernel launch时可以指定线程的数目，线程共享SM的寄存器。通常来说，设置线程均分寄存器能保证线程独立使用寄存器，但在此基础上增加线程数，提高occupancy 可以在编译层面优化流水线从而提高寄存器使用率
@@ -96,6 +101,7 @@ __global__ void my_kernel(float* output){
 
 一个thread tile $16\times 16$ 约 $256+32 = 288$ 个寄存器，峰值寄存器数大于255，需要一些编译优化才能计算。
 
+总的来说，tile的大小是数据复用率和寄存器、SMEM竞争的trade off的结果
 
 ### loop interchange
 to be continued
