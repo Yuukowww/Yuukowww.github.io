@@ -1,36 +1,88 @@
 ---
-title: verl 03 -- verl async trainer 的训练生命周期管理
-date: 2026-12-10
-updated: 2026-12-10
+title: verl 03 -- HybridFlow verl的系统架构
+date: 2026-11-02
+updated: 2026-12-27
 categories: [MLSys, RL Infrastructure]
 tags: [RL, RL Framework, verl]
-description: Async Trainer 的相关组件以及训练周期循环方式
-cover: picture/sakiko1.jpg
+description: HybridFlow以及其它强化学习系统的论文阅读与强化学习系统架构设计
+cover: picture/chisa2.jpg
 ---
 
-# verl Async Trainer
+整个RL周期需要 推理、训练、Advantage共同决定下一步策略梯度的生成与更新，现有的推理后端如 vLLM、sglang, 训练后段如 Megatron-LM、pytorch FSDP因此，分布式后训练框架主要考虑的是不同的后端之间的分布式调度和性能优化的问题
 
-Async Trainer 中将 Rollouter 和 Trainer异步解耦，维护一个 FIFO的 Trajectory Buffer, Rollouter作为生产者，Trainer作为消费者
+```mermaid
+flowchart TB
+    P[Prompts] --> R[Actor Rollout]
+    R --> B[Prompts + Responses]
+
+    B --> Ref[Reference] --> LP[Reference LogProb]
+    B --> Critic[Critic] --> V[Values]
+    B --> RM[Reward Model] --> Score[Rewards]
+    R --> Old[Old Policy LogProb]
+
+    Old --> KL[KL Penalty]
+    LP --> KL
+    KL --> Net[KL-adjusted Rewards]
+    Score --> Net
+    Net --> A["Advantage (GAE)"]
+    V --> A
+
+    A --> U[Actor Update]
+    Old --> U
+    A --> T[Returns]
+    V --> T
+    T --> C[Critic Update]
+    U -.->|Sync Weights| R
+    C -.->|Update Weights| Critic
+```
+
+# InstructGPT
+
+![instructGPT](/picture/verl/instructGPT.png)
+
+整个强化学习系统中涉及四个模型以及其中两个模型的在线训练
+- Base -- 未RL的模型
+- Actor -- 用于Rollout 和 Train的执行模型，参与在线训练
+- Critic -- 计算 advantage 的 critic model， 参与在线训练
+- Reference -- 静态的对照模型，用于获取 $\pi_{ref}$ 计算每一轮和原始模型的偏移基线，对于可直接建模的数据集任务(比如简单的GSM8K mathRL, 能直接评估结果打分)则不需要reference model
+
+传统RLHF中， Human Ranking 提供的是对于不同评价的 preference, 那么对于n条模型生成的回答的评分，能生成$\binom{n}{2}$ 种两两偏序。Bradley-Terry 模型将质量分数建模为
+$$
+P(i \succeq j) = \frac{e^{r_i}}{e^{r_i}+e^{r_j}} = \frac{1}{1+e^{-\Delta_{i,j}}}
+$$
+
+这实际就是二元 Softmax的概率分布，将得分距离映射为二维概率单形，这样能归一化生成0~1的相对误差，作为reward model 的损失函数进行训练
+
+PPO 中需要 Critic Network 用以计算 Advantage. {% post_link CS/LLM/CS336/assignment5-01.md GAE和Advantage的估计 %} 中计算了Advantage 通过return prob 和 critic value 渐进估计 advantage的值
+$$
+A_t \approx G_t - V_\phi
+$$
+
+Critic Network 是在线学习的，根据 $s_i$ 的rollout的 更新 critic network的损失 $\mathbb{E}\|A_t\|^2$ 损失
+
+顺着这个思路，自然会提出两个问题
+- Critic Network 的训练和 Actor同步时，它的训练也占用显存和计算资源，这个资源如何节省
+- 异步RL场景下，Critic Network 的同步训练势必会影响 Rollout 和 Training的解耦，同时如果每一个 ckpt都存储用于对应步的训练，全量参数保存也会导致巨量的IO和存储开销。那么如何解耦 Critic Network 和 Actor的训练呢
+
+# Ray
+
+**为什么我们要多线程管理不同的模块任务**
+
+
+
+# HybridFlow
+
+HybridFlow 则关注更加具体的内容，如何设计一个controller 作为能统一管理通信，任务管理的控制平面。
+
+![hybridflow](/picture/verl/hybridflow.png)
+
+在复杂分布式后训练的任务中，Actor 和 Critic 由于尺寸的不同与并行方式的不同，分组管理不同的训练进程和推理进程的驻留设置。比如Actor为 TP=4,DP=2, Critic TP=2, DP=4, 以及是否训推分离.
 
 
 
 
-## Async Rollouter
-`FullAsyncRollouter` 管理Rollout的生命周期对象，创建实例时消费基本的 `config`, `tokenizer`, `device_name`, `processor`， 通过Ray 进行 remote create 单独的进程而不直接进行类的创建，使之成为一个有独立进程、能被 Trainer 远程调用的常驻对象。
+# AReaL
 
+![areal](/picture/verl/areal.png)
 
-`_compute_rollout_resource_utilization` -- 对并发的容量上限进行规划
-
-`_feed_sample` Rollouter 基于`rollout.yaml`设置， 对于PPO， 单个Prompt获取一个trajectory作为一个rollout sample, 对于GRPO, 一组多条Prompt分别推理获得 trajectory 构建为 rollout sample. GRPO的组内构建需要长尾等待耗时最长的response。
-
-
-`_Process_worker` Rollouter 异步提交生成任务
-
-
-
-# 其他概念
-
-- **watermark refill** 异步RL中 rollouter 和 trainer 是解耦运行的，维护一个buffer，rollouter向内填充已经获得的 trait，trainer消费其中的trait。 设置两个边界线，以避免缓冲区满OOM以及缓冲区太少导致trainer忙等待浪费资源
-
-
-
+Areal 解决的正是在 {% post_link CS/AI/RL/KiRL/kirl03 KiRL多卡推理长尾 %} 的问题， 在 TP=1 的情况下，单轮 rollout 的长尾效应显著，整个 Batch 必须等待最长序列完成。
