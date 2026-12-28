@@ -75,6 +75,8 @@ hyperflow Micro-DP groups 将对应的 DP 组分组，在 Micro-DP组内 Allgath
 
 双机的每一个分片在一步更新的梯度不一定完全相同，单步Gradient Synchronization 通过对应分片的梯度逐参数均值更新
 
+但这会激发一个问题: 假设 m个机器 单机n卡， 那么在 TP>n 的情况下，势必会遇见单步需要跨机同步参数的情况，这时的通信瓶颈不是机内的PCIe/NVLink 而是机器间的 IB/ROCE 的低速网络互联
+
 # AReaL [@fu2026areallargescaleasynchronousreinforcement]
 
 ![areal](/picture/verl/areal.png)
