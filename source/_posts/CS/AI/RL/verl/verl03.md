@@ -57,7 +57,23 @@ HybridFlow 则关注更加具体的内容，如何设计一个controller 作为�
 在复杂分布式后训练的任务中，Actor 和 Critic 由于尺寸的不同与并行方式的不同，分组管理不同的训练进程和推理进程的驻留设置。比如Actor为 TP=4,DP=2, Critic TP=2, DP=4, 以及是否训推分离.
 
 
+## Hierarchical APIs
 
+这是 Hybrid Flow在软件工程架构的结构优化
+
+
+## 训推切换
+
+![hyperflow-train-rollout-topo](/picture/verl/hybridflow-rt-topo.png)
+
+Hyperflow 预设为二机八卡 TP=4, DP=2
+
+
+hyperflow-v allgather 参数将单机全量参数全部合并再分发DP=2 sharding 到四卡进行下一步 rollout
+
+hyperflow Micro-DP groups 将对应的 DP 组分组，在 Micro-DP组内 Allgather
+
+双机的每一个分片在一步更新的梯度不一定完全相同，单步Gradient Synchronization 通过对应分片的梯度逐参数均值更新
 
 # AReaL [@fu2026areallargescaleasynchronousreinforcement]
 
