@@ -47,7 +47,7 @@ parent       = [-1, 0, 1, 2, 1, 1]
 
 计算token `[A,B,C,D,A,B,E,A,B,F]` --> `[A,B,C,D,E,F]` 再通过父结点token 相对偏移确定当前chunk 的索引
 
-## GDN
+## GDN Casual Convolution 适配
 
 
 
