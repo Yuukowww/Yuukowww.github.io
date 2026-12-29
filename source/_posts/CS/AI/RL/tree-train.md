@@ -21,7 +21,7 @@ p3: A B F
 三条prompt 商掉相同的前缀编码为一个前缀树
 
 
-![三条 Rollout 共享前缀 A B，随后分别生成 C D、E 和 F](/picture/CS/RL/tree-train/rollout-trie.svg)
+![三条 Rollout 共享前缀 A B，随后分别生成 C D、E 和 F](/picture/CS/tree-train/rollout-trie.svg)
 
 DFS这个前缀树，结果为 A B C D E F, 在前向的 casual mask 中可以编码为
 $$
