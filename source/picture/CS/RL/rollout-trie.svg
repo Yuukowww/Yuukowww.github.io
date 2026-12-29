@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="372" viewBox="0 0 840 372" role="img" aria-labelledby="title desc">
+  <title id="title">Rollout 共享前缀树</title>
+  <desc id="desc">三条路径共享 A B，随后 p1 生成 C D，p2 生成 E，p3 生成 F。</desc>
+  <rect width="840" height="372" rx="20" fill="#f8fafc"/>
+  <rect x="126" y="108" width="244" height="138" rx="20" fill="#e0f2ef"/>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M85 186H160" stroke="#94a3b8" stroke-dasharray="5 7"/>
+    <path d="M218 186H278" stroke="#0e8078"/>
+    <path d="M336 186C411 186 398 68 475 68M336 186H475M336 186C411 186 398 304 475 304M533 68H627" stroke="#768ca7"/>
+  </g>
+  <circle cx="74" cy="186" r="11" fill="#94a3b8"/>
+  <g fill="#0f766e">
+    <circle cx="189" cy="186" r="29"/>
+    <circle cx="307" cy="186" r="29"/>
+  </g>
+  <g stroke="#496485" stroke-width="2.5" fill="white">
+    <circle cx="504" cy="68" r="29"/>
+    <g fill="#e3edff" stroke="#315fb4">
+      <circle cx="656" cy="68" r="29"/>
+      <circle cx="504" cy="186" r="29"/>
+      <circle cx="504" cy="304" r="29"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600">
+    <text x="74" y="226" font-size="19" fill="#52647b">root</text>
+    <text x="248" y="140" font-size="20" fill="#0f766e">Shared prefix</text>
+    <g font-size="28" fill="white">
+      <text x="189" y="196">A</text>
+      <text x="307" y="196">B</text>
+    </g>
+    <g font-size="28" fill="#1c3452">
+      <text x="504" y="78">C</text>
+      <text x="656" y="78">D</text>
+      <text x="504" y="196">E</text>
+      <text x="504" y="314">F</text>
+    </g>
+    <g font-size="23" fill="#315fb4">
+      <text x="723" y="75">p1</text>
+      <text x="571" y="193">p2</text>
+      <text x="571" y="311">p3</text>
+    </g>
+  </g>
+</svg>
