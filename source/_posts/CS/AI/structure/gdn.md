@@ -72,6 +72,30 @@ $$
 \mathbf{S}_t =\alpha_t\mathbf{S}_{t-1} + y_t
 $$
 
+## Delta Rule
+
+在一次状态转移中添加了平方损失下的在线更新
+
+$$
+\mathcal L= \frac{1}{2}\|v-S^\mathsf{T}k\|^2
+$$
+
+$$
+\nabla_S \mathcal L = -k(v-S^\mathsf{T}k)^\mathsf T
+$$
+
+$$
+S_t - S_{t-1} = -\beta \nabla_S \mathcal L =  \beta k_t(v-S_{t-1}^\mathsf{T}k_t)^\mathsf{T}
+$$
+
+考虑 Mamba 的衰减因子
+$$
+S_t = \alpha_t S_{t-1}  + \beta k_t (v_t-\alpha_t S_{t-1}^\mathsf{T}k_t)^\mathsf{T} = \alpha_t(I-\beta k_tk_t^\mathsf{T})S_{t-1} +\beta k_tv_t^\mathsf{T}
+$$
+
+
+
+
 
 
 
