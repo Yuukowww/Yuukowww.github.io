@@ -21,7 +21,7 @@ p3: A B F
 三条prompt 商掉相同的前缀编码为一个前缀树
 
 
-![三条 Rollout 共享前缀 A B，随后分别生成 C D、E 和 F](/picture/CS/RL/rollout-trie.svg)
+![三条 Rollout 共享前缀 A B，随后分别生成 C D、E 和 F](/picture/CS/RL/tree-train/rollout-trie.svg)
 
 DFS这个前缀树，结果为 A B C D E F, 在前向的 casual mask 中可以编码为
 $$
@@ -45,12 +45,17 @@ position_ids = [0, 1, 2, 3, 2, 2]
 parent       = [-1, 0, 1, 2, 1, 1]
 ```
 
-计算token `[A,B,C,D,A,B,E,A,B,F]` --> `[A,B,C,D,E,F]` 再通过token 相对偏移确定当前chunk 的索引
+计算token `[A,B,C,D,A,B,E,A,B,F]` --> `[A,B,C,D,E,F]` 再通过父结点token 相对偏移确定当前chunk 的索引
 
 ## GDN
 
+
+
 ## 显存受限下的 Tree Training
 
+显存受限时，DFS 序列化后的前缀树可能无法在一次 Forward 中完成计算。因此，以 GPU 显存允许的最大 Token 容量为约束，在树节点边界处将前缀树划分为若干个连通子树，尽可能提高每个分区的 Token 容量利用率，减少 Forward 调用次数。
+
+![prompt chunk](/picture/CS/tree-train/tree-chunk.png)
 
 
 
