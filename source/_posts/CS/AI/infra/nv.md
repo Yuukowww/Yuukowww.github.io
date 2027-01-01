@@ -104,7 +104,7 @@ CUDA提供的低级管理API
 
 # Parallel Reduction
 
-![parallel_reduction](/picture/infra/parallel_reduction.png)
+![parallel_reduction](/picture/infra/nv/parallel_reduction.png)
 
 
 
@@ -170,58 +170,25 @@ $$
 $$
 T' = \max (L,R+C)
 $$
-## MMA 和 FMA
-
-FMA 是标量和向量的乘法指令，包含不同的修饰符
-- `fma.rn` -- 符合IEEE754的舍入方式，舍入最近值，中点取偶
-- `fma.rz` -- 向零舍入
-- `fma.rm` / `fma.rp` -- 向负无穷/正无穷舍入
-
-以及其他的修饰符指令
-
-标量乘加的实现方式
-```cpp
-__device__ __forceinline__
-float fma_f32(
-    float a,
-    float b,
-    float c
-){
-    asm volatile(
-        "fma.rn.f32 %0. %1, %2, %0;"
-        : "+r"(c)
-        : "r"(a), "r"(b)
-        );
-}
-```
-
-`__forceinline__` 会实现编译时期对asm 的指令的展开，将 PTX 转换为 SMSS后进行展开，然后顺序流水线发射
-
-fma的基本形式是运算
-
-$$
-D=A\times B+C
-$$
-namespace是`fma.<修饰>.ctype.abtype a, b, c `
-
-
-Ampere SM90 特殊提供了越界检查的 oob.f16x2  
-
-
-Blackwell SM100/SM120 实际提供了
-- f32x2 -- f32 dim2 vec 乘加
-- f32.f16 -- FP32和FP16的乘 
 
 
 # 不同代 Nvidia GPU的架构特性
 
 ## Hopper TMA
 
+Ada/Ampere 通过PTX `cp.async` 实现 GMEM -> SMEM 而不借助中间 regs, 但是通常需要多线程，按照按给定字节寻址后搬运
+
+Hopper 中从 GMEM 提交内容到 SMEM 的单线程搬运方式，能按照整个tile并由专门硬件进行搬运
 
 
+# 浮点数精度和混合精度训练推理
 
+nvidia ptx 中会使用 `e_m_` 表示某个精度, 比如 `e4m3` FP8
 
-
+- `FP32` -- 经典IEEE754 的格式，8位阶数，23位尾数
+- `TP32` -- 8位阶，10位尾数，在Tensor Core 中计算使用， FP32->TP32 会丢弃尾数精度
+- `BF16`和`FP16` -- BF16 是 e8m7，表示的范围大但是精度低， FP16 是 e5m10, 表示的范围小但是精度高。 在实际的训练中的前向、中间梯度计算，优化器计算，以及logprob等通常使用 BF16 表示  
+- 低精度如 FP8 FP4 通常在 FFN 中的linear 计算中出现的较多，涉及大规模GEMM的场景下
 
 
 

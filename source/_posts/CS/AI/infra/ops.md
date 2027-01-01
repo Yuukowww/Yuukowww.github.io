@@ -65,6 +65,50 @@ for (int k = 0; k < 128; k++){
 
 ## 指令优化
 
+### 乘加指令
+
+FMA 是标量和向量的乘法指令，包含不同的修饰符
+- `fma.rn` -- 符合IEEE754的舍入方式，舍入最近值，中点取偶
+- `fma.rz` -- 向零舍入
+- `fma.rm` / `fma.rp` -- 向负无穷/正无穷舍入
+
+以及其他的修饰符指令
+
+标量乘加的实现方式
+```cpp
+__device__ __forceinline__
+float fma_f32(
+    float a,
+    float b,
+    float c
+){
+    asm volatile(
+        "fma.rn.f32 %0. %1, %2, %0;"
+        : "+r"(c)
+        : "r"(a), "r"(b)
+        );
+}
+```
+
+`__forceinline__` 会实现编译时期对asm 的指令的展开，将 PTX 转换为 SMSS后进行展开，然后顺序流水线发射
+
+fma的基本形式是运算
+
+$$
+D=A\times B+C
+$$
+namespace是`fma.<修饰>.ctype.abtype a, b, c `
+
+
+Ampere SM90 特殊提供了越界检查的 oob.f16x2  
+
+
+Blackwell SM100/SM120 实际提供了
+- f32x2 -- f32 dim2 vec 乘加
+- f32.f16 -- FP32和FP16的乘 
+
+
+
 ### 访存优化
 
 单次数据读取时可以通过 `float4` 一次性读取四个FP32，减少访存指令的数量
