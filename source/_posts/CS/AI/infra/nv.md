@@ -1,7 +1,7 @@
 ---
 title: Infra -- Nvidia计算单元和CUDA
 date: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-31
 categories: [MLSys, Computing]
 tags: [Infra, CUDA]
 description: GEMM, Nvidia 计算卡的架构以及CUDA的相关库
@@ -149,17 +149,77 @@ flowchart TD
 
 ![GEMM 双缓冲的数据搬运与计算时间线](/picture/infra/nv/GEMM-Timeline.png)
 
-Double Buffer 的理论模型和计组中的双缓冲区概念模型是相似的，通过一个缓冲区存储数据搬运的块，一个缓冲区用于实际的张量运算，从而提高流水线的利用率
+Double Buffer 的理论模型和计组中IO的双缓冲区概念模型是相似的，通过一个缓冲区存储数据搬运的块，一个缓冲区用于实际的张量运算，从而提高流水线的利用率
 
-单次迭代的时间占用为搬运和计算的总时间开销的总和
+单次传输的时间占用为搬运和计算的总时间开销的总和
 $$
-T = T_{load} + T_{compute}
+T = L+R+C
 $$
+
+- L: 从 Global Memory 搬运到 Shared Memory
+- R: 从 Shared Memory 搬运到 Registor
+- C: 从 Registor 写入Tensor Core并计算
+
 
 理想情况下，load和 compute两段通过缓冲区overlay, 满足
 $$
-T' = \max (T_{load},T_{compute})
+T' = \max (L,C) +R
 $$
+双缓冲区下的overlay
+
+$$
+T' = \max (L,R+C)
+$$
+## MMA 和 FMA
+
+FMA 是标量和向量的乘法指令，包含不同的修饰符
+- `fma.rn` -- 符合IEEE754的舍入方式，舍入最近值，中点取偶
+- `fma.rz` -- 向零舍入
+- `fma.rm` / `fma.rp` -- 向负无穷/正无穷舍入
+
+以及其他的修饰符指令
+
+标量乘加的实现方式
+```cpp
+__device__ __forceinline__
+float fma_f32(
+    float a,
+    float b,
+    float c
+){
+    asm volatile(
+        "fma.rn.f32 %0. %1, %2, %0;"
+        : "+r"(c)
+        : "r"(a), "r"(b)
+        );
+}
+```
+
+`__forceinline__` 会实现编译时期对asm 的指令的展开，将 PTX 转换为 SMSS后进行展开，然后顺序流水线发射
+
+fma的基本形式是运算
+
+$$
+D=A\times B+C
+$$
+namespace是`fma.<修饰>.ctype.abtype a, b, c `
+
+
+Ampere SM90 特殊提供了越界检查的 oob.f16x2  
+
+
+Blackwell SM100/SM120 实际提供了
+- f32x2 -- f32 dim2 vec 乘加
+- f32.f16 -- FP32和FP16的乘 
+
+
+# 不同代 Nvidia GPU的架构特性
+
+## Hopper TMA
+
+
+
+
 
 
 
