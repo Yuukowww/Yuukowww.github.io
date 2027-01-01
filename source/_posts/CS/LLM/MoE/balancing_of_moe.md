@@ -5,7 +5,7 @@ updated: 2026-07-26
 categories: [AI, LLM]
 tags: [MoE, LLM]
 description: 凸几何优化与专家负载均衡
-cover: picture/koi1.jpeg
+cover: picture/koishi1.jpeg
 ---
 
 # φ - Balancing for Mixture of experts traning
@@ -30,7 +30,7 @@ $$
 
 整体优化目标为
 $$
-\min_\theta [L_{task}(\theta) +\alpha \phi(\theta)] 
+\min_\theta [L_{task}(\theta) +\alpha \phi(\theta)]
 $$
 
 $L_{task}$ 目标是对整体模型的任务优化，$\phi$ 用于控制模型的负载均衡化，通过超参数 $\alpha$ 进行目标侧重的控制。
@@ -57,7 +57,7 @@ $$
 
 目标优化
 $$
-J(\theta) = 
+J(\theta) =
 (\theta-0.8)^2
 +
 \alpha(\theta-0.5)^2
@@ -90,7 +90,7 @@ F_t(q) = \left<p_t,q \right> - \phi^*(q)
 $$
 
 $$
-\nabla_q F_t(q) = p_t - \nabla_q\phi^*(q_t) 
+\nabla_q F_t(q) = p_t - \nabla_q\phi^*(q_t)
 $$
 取对偶梯度为
 $$
@@ -135,7 +135,7 @@ $$
 
 即
 $$
-\nabla \phi^*(q_{t+1} ) = \nabla\phi^*(q_t) + \eta \nabla F_t(q_t) 
+\nabla \phi^*(q_{t+1} ) = \nabla\phi^*(q_t) + \eta \nabla F_t(q_t)
 $$
 
 整个优化动力系统表示为
@@ -146,7 +146,7 @@ q_t = \nabla \phi(m_t)
 \end{dcases}
 $$
 
-## StopGrad 
+## StopGrad
 
 
 
