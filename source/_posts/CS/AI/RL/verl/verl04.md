@@ -30,7 +30,7 @@ Async Trainer 中将 Rollouter 和 Trainer异步解耦，维护一个 FIFO的 Tr
 
 # 其他概念
 
-- **watermark refill** 异步RL中 rollouter 和 trainer 是解耦运行的，维护一个buffer，rollouter向内填充已经获得的 trait，trainer消费其中的trait。 设置两个边界线，以避免缓冲区满OOM以及缓冲区太少导致trainer忙等待浪费资源
+- **watermark refill** 异步RL中 rollouter 和 trainer 是解耦运行的，维护一个buffer，rollouter向内填充已经获得的 trajectory，trainer消费其中的trajectory。 设置两个边界线，以避免缓冲区满OOM以及缓冲区太少导致trainer忙等待浪费资源
 
 
 

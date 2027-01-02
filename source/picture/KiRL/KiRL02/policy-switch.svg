@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="838" viewBox="0 0 1440 838" font-family="Arial, PingFang SC, Heiti SC, sans-serif">
+<title>同卡训推切换：一轮策略更新</title>
+<rect x="0" y="0" width="1440" height="838" rx="0" fill="#f4f7fb"/>
+<rect x="36" y="31" width="68" height="51" rx="12" fill="#142d47"/>
+<text x="70" y="66" font-size="28" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="126" y="69" font-size="38" font-weight="700" fill="#142d47" text-anchor="start">同卡训推切换：一轮策略更新</text>
+<text x="38" y="122" font-size="24" font-weight="400" fill="#466079" text-anchor="start">同步、全量更新示例   /   训练端更新策略，推理端用更新后的权重生成样本。</text>
+<text x="40" y="184" font-size="23" font-weight="700" fill="#466079" text-anchor="start">框架与配置</text>
+<text x="276" y="184" font-size="26" font-weight="700" fill="#2558ab" text-anchor="middle">训练结束</text>
+<text x="796" y="184" font-size="26" font-weight="700" fill="#00776e" text-anchor="middle">Rollout</text>
+<text x="1290" y="184" font-size="26" font-weight="700" fill="#2558ab" text-anchor="middle">下一轮训练</text>
+<path d="M359 176H707" stroke="#2558ab" stroke-width="3"/>
+<path d="M705 169l12 7 -12 7Z" fill="#2558ab"/>
+<path d="M875 176H1173" stroke="#00776e" stroke-width="3"/>
+<path d="M1171 169l12 7 -12 7Z" fill="#00776e"/>
+<rect x="463" y="152" width="146" height="44" rx="12" fill="#f4f7fb"/>
+<text x="536" y="184" font-size="24" font-weight="700" fill="#2558ab" text-anchor="middle">发布权重</text>
+<rect x="957" y="152" width="146" height="44" rx="12" fill="#f4f7fb"/>
+<text x="1030" y="184" font-size="24" font-weight="700" fill="#00776e" text-anchor="middle">返回样本</text>
+<rect x="30" y="211" width="1380" height="160" rx="12" fill="white"/>
+<text x="52" y="260" font-size="32" font-weight="700" fill="#142d47" text-anchor="start">KiRL</text>
+<text x="52" y="301" font-size="22" font-weight="400" fill="#466079" text-anchor="start">FSDP2</text>
+<text x="52" y="335" font-size="20" font-weight="400" fill="#466079" text-anchor="start">vLLM · TP = 1</text>
+<rect x="238" y="231" width="145" height="120" rx="12" fill="#e5eeff"/>
+<rect x="680" y="231" width="267" height="120" rx="12" fill="#dbf4ef"/>
+<rect x="1229" y="231" width="160" height="120" rx="12" fill="#e5eeff"/>
+<text x="310" y="281" font-size="25" font-weight="700" fill="#2558ab" text-anchor="middle">训练分片</text>
+<text x="310" y="319" font-size="25" font-weight="400" fill="#2558ab" text-anchor="middle">版本 t</text>
+<text x="531" y="281" font-size="23" font-weight="700" fill="#142d47" text-anchor="middle">逐参数 AllGather</text>
+<text x="531" y="319" font-size="23" font-weight="400" fill="#142d47" text-anchor="middle">同卡 IPC 分桶加载</text>
+<text x="813" y="281" font-size="23" font-weight="700" fill="#00776e" text-anchor="middle">vLLM</text>
+<text x="813" y="319" font-size="23" font-weight="400" fill="#00776e" text-anchor="middle">训练分片留在 GPU</text>
+<text x="1088" y="281" font-size="23" font-weight="700" fill="#142d47" text-anchor="middle">复用训练分片</text>
+<text x="1088" y="319" font-size="23" font-weight="400" fill="#142d47" text-anchor="middle">推理副本常驻</text>
+<text x="1309" y="281" font-size="24" font-weight="700" fill="#2558ab" text-anchor="middle">梯度更新</text>
+<text x="1309" y="319" font-size="24" font-weight="400" fill="#2558ab" text-anchor="middle">t → t + 1</text>
+<path d="M403 341H650" stroke="#2558ab" stroke-width="3"/>
+<path d="M648 334l12 7 -12 7Z" fill="#2558ab"/>
+<path d="M966 341H1200" stroke="#00776e" stroke-width="3"/>
+<path d="M1198 334l12 7 -12 7Z" fill="#00776e"/>
+<rect x="30" y="385" width="1380" height="160" rx="12" fill="white"/>
+<text x="52" y="434" font-size="32" font-weight="700" fill="#142d47" text-anchor="start">verl</text>
+<text x="52" y="475" font-size="22" font-weight="400" fill="#466079" text-anchor="start">FSDP2</text>
+<text x="52" y="509" font-size="20" font-weight="400" fill="#466079" text-anchor="start">开启卸载</text>
+<rect x="238" y="405" width="145" height="120" rx="12" fill="#e5eeff"/>
+<rect x="680" y="405" width="267" height="120" rx="12" fill="#dbf4ef"/>
+<rect x="1229" y="405" width="160" height="120" rx="12" fill="#e5eeff"/>
+<text x="310" y="455" font-size="25" font-weight="700" fill="#2558ab" text-anchor="middle">训练分片</text>
+<text x="310" y="493" font-size="25" font-weight="400" fill="#2558ab" text-anchor="middle">版本 t</text>
+<text x="531" y="455" font-size="23" font-weight="700" fill="#142d47" text-anchor="middle">唤醒权重，分桶同步</text>
+<text x="531" y="493" font-size="23" font-weight="400" fill="#142d47" text-anchor="middle">卸载训练参数至 CPU</text>
+<text x="813" y="455" font-size="23" font-weight="700" fill="#00776e" text-anchor="middle">vLLM</text>
+<text x="813" y="493" font-size="23" font-weight="400" fill="#00776e" text-anchor="middle">恢复 KV 缓存池</text>
+<text x="1088" y="455" font-size="23" font-weight="700" fill="#142d47" text-anchor="middle">推理引擎休眠</text>
+<text x="1088" y="493" font-size="23" font-weight="400" fill="#142d47" text-anchor="middle">回载训练分片</text>
+<text x="1309" y="455" font-size="24" font-weight="700" fill="#2558ab" text-anchor="middle">梯度更新</text>
+<text x="1309" y="493" font-size="24" font-weight="400" fill="#2558ab" text-anchor="middle">t → t + 1</text>
+<path d="M403 515H650" stroke="#2558ab" stroke-width="3"/>
+<path d="M648 508l12 7 -12 7Z" fill="#2558ab"/>
+<path d="M966 515H1200" stroke="#00776e" stroke-width="3"/>
+<path d="M1198 508l12 7 -12 7Z" fill="#00776e"/>
+<rect x="30" y="559" width="1380" height="160" rx="12" fill="white"/>
+<text x="52" y="608" font-size="32" font-weight="700" fill="#142d47" text-anchor="start">slime</text>
+<text x="52" y="649" font-size="22" font-weight="400" fill="#466079" text-anchor="start">Megatron</text>
+<text x="52" y="683" font-size="20" font-weight="400" fill="#466079" text-anchor="start">开启双侧卸载</text>
+<rect x="238" y="579" width="145" height="120" rx="12" fill="#e5eeff"/>
+<rect x="680" y="579" width="267" height="120" rx="12" fill="#dbf4ef"/>
+<rect x="1229" y="579" width="160" height="120" rx="12" fill="#e5eeff"/>
+<text x="310" y="629" font-size="25" font-weight="700" fill="#2558ab" text-anchor="middle">训练分片</text>
+<text x="310" y="667" font-size="25" font-weight="400" fill="#2558ab" text-anchor="middle">版本 t</text>
+<text x="531" y="629" font-size="23" font-weight="700" fill="#142d47" text-anchor="middle">按并行布局重组权重</text>
+<text x="531" y="667" font-size="23" font-weight="400" fill="#142d47" text-anchor="middle">经同卡 IPC 更新</text>
+<text x="813" y="629" font-size="23" font-weight="700" fill="#00776e" text-anchor="middle">SGLang</text>
+<text x="813" y="667" font-size="23" font-weight="400" fill="#00776e" text-anchor="middle">恢复 KV 缓存池</text>
+<text x="1088" y="629" font-size="23" font-weight="700" fill="#142d47" text-anchor="middle">释放推理显存</text>
+<text x="1088" y="667" font-size="23" font-weight="400" fill="#142d47" text-anchor="middle">恢复训练状态</text>
+<text x="1309" y="629" font-size="24" font-weight="700" fill="#2558ab" text-anchor="middle">梯度更新</text>
+<text x="1309" y="667" font-size="24" font-weight="400" fill="#2558ab" text-anchor="middle">t → t + 1</text>
+<path d="M403 689H650" stroke="#2558ab" stroke-width="3"/>
+<path d="M648 682l12 7 -12 7Z" fill="#2558ab"/>
+<path d="M966 689H1200" stroke="#00776e" stroke-width="3"/>
+<path d="M1198 682l12 7 -12 7Z" fill="#00776e"/>
+<text x="40" y="783" font-size="24" font-weight="700" fill="#142d47" text-anchor="start">训练端使用生成的 token 和相应的奖励。推理期间权重未更新，无需把整套权重传回。</text>
+<text x="40" y="818" font-size="22" font-weight="400" fill="#466079" text-anchor="start">图中仅列出各框架的一种配置。IPC 用于卡内进程间传输，跨卡聚合取决于训练与推理的分片布局。</text>
+</svg>

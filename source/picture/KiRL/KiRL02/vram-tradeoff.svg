@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="868" viewBox="0 0 1440 868" font-family="Arial, PingFang SC, Heiti SC, sans-serif">
+<title>同一张 GPU，显存留给谁？</title>
+<rect x="0" y="0" width="1440" height="868" rx="0" fill="#f4f7fb"/>
+<rect x="36" y="31" width="68" height="51" rx="12" fill="#142d47"/>
+<text x="70" y="66" font-size="28" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="126" y="69" font-size="38" font-weight="700" fill="#142d47" text-anchor="start">同一张 GPU，显存留给谁？</text>
+<text x="38" y="122" font-size="24" font-weight="400" fill="#466079" text-anchor="start">固定显存上限   /   色块示意各阶段的显存用途，宽度不代表实测比例，切换瞬间的临时缓冲另计。</text>
+<rect x="40" y="158" width="27" height="27" rx="5" fill="#285cb3"/>
+<text x="80" y="181" font-size="23" font-weight="400" fill="#142d47" text-anchor="start">训练状态</text>
+<rect x="255" y="158" width="27" height="27" rx="5" fill="#087d76"/>
+<text x="295" y="181" font-size="23" font-weight="400" fill="#142d47" text-anchor="start">推理权重与 KV 池</text>
+<rect x="563" y="158" width="27" height="27" rx="5" fill="#d7e1ed"/>
+<text x="603" y="181" font-size="23" font-weight="400" fill="#142d47" text-anchor="start">可用空间</text>
+<rect x="800" y="158" width="27" height="27" rx="5" fill="#f9dfb7"/>
+<text x="840" y="181" font-size="23" font-weight="400" fill="#142d47" text-anchor="start">卸载后腾出的空间</text>
+<text x="1398" y="181" font-size="22" font-weight="400" fill="#466079" text-anchor="end">每卡显存上限 ↓</text>
+<rect x="32" y="213" width="1376" height="269" rx="12" fill="white"/>
+<text x="62" y="258" font-size="29" font-weight="700" fill="#2558ab" text-anchor="start">A    同卡常驻</text>
+<text x="365" y="257" font-size="24" font-weight="400" fill="#466079" text-anchor="start">训练分片与推理副本同时保留，省去反复卸载、回载的时间。</text>
+<text x="64" y="322" font-size="25" font-weight="700" fill="#142d47" text-anchor="start">训练</text>
+<rect x="214" y="283" width="549" height="60" rx="4" fill="#285cb3"/>
+<text x="490" y="322" font-size="23" font-weight="600" fill="white" text-anchor="middle">权重分片、梯度、优化器与激活</text>
+<rect x="766" y="283" width="507" height="60" rx="4" fill="#087d76"/>
+<text x="1021" y="322" font-size="23" font-weight="600" fill="white" text-anchor="middle">推理副本与预留 KV 池</text>
+<rect x="1276" y="283" width="109" height="60" rx="4" fill="#d7e1ed"/>
+<text x="1332" y="322" font-size="23" font-weight="600" fill="#142d47" text-anchor="middle">余量</text>
+<text x="64" y="395" font-size="25" font-weight="700" fill="#142d47" text-anchor="start">推理</text>
+<rect x="214" y="356" width="549" height="60" rx="4" fill="#285cb3"/>
+<text x="490" y="395" font-size="23" font-weight="600" fill="white" text-anchor="middle">驻留的训练分片与优化器</text>
+<rect x="766" y="356" width="507" height="60" rx="4" fill="#087d76"/>
+<text x="1021" y="395" font-size="23" font-weight="600" fill="white" text-anchor="middle">推理权重与 KV 池</text>
+<rect x="1276" y="356" width="109" height="60" rx="4" fill="#d7e1ed"/>
+<text x="1332" y="395" font-size="23" font-weight="600" fill="#142d47" text-anchor="middle">余量</text>
+<text x="63" y="458" font-size="23" font-weight="600" fill="#2558ab" text-anchor="start">时间优先 · 若显存充足，保留两侧状态可缩短切换时间，但仍需发布新权重。</text>
+<rect x="32" y="500" width="1376" height="269" rx="12" fill="white"/>
+<text x="62" y="545" font-size="29" font-weight="700" fill="#aa501c" text-anchor="start">B    分阶段卸载</text>
+<text x="365" y="544" font-size="24" font-weight="400" fill="#466079" text-anchor="start">切换时增加搬运或重建开销，活跃阶段可用更多显存。</text>
+<text x="64" y="609" font-size="25" font-weight="700" fill="#142d47" text-anchor="start">训练</text>
+<rect x="214" y="570" width="549" height="60" rx="4" fill="#285cb3"/>
+<text x="490" y="609" font-size="23" font-weight="600" fill="white" text-anchor="middle">权重分片、梯度、优化器与激活</text>
+<rect x="766" y="570" width="507" height="60" rx="4" fill="#f9dfb7"/>
+<text x="1021" y="609" font-size="23" font-weight="600" fill="#142d47" text-anchor="middle">可容纳更多模型参数</text>
+<rect x="1276" y="570" width="109" height="60" rx="4" fill="#d7e1ed"/>
+<text x="1332" y="609" font-size="23" font-weight="600" fill="#142d47" text-anchor="middle">余量</text>
+<text x="64" y="682" font-size="25" font-weight="700" fill="#142d47" text-anchor="start">推理</text>
+<rect x="214" y="643" width="549" height="60" rx="4" fill="#f9dfb7"/>
+<text x="490" y="682" font-size="23" font-weight="600" fill="#142d47" text-anchor="middle">可扩大 KV 池</text>
+<rect x="766" y="643" width="507" height="60" rx="4" fill="#087d76"/>
+<text x="1021" y="682" font-size="23" font-weight="600" fill="white" text-anchor="middle">推理权重与 KV 池</text>
+<rect x="1276" y="643" width="109" height="60" rx="4" fill="#d7e1ed"/>
+<text x="1332" y="682" font-size="23" font-weight="600" fill="#142d47" text-anchor="middle">余量</text>
+<text x="63" y="745" font-size="23" font-weight="600" fill="#aa501c" text-anchor="start">容量优先 · 同等并发下，更多 KV 空间可支持更长的 prompt 或生成序列。</text>
+<text x="39" y="836" font-size="23" font-weight="400" fill="#466079" text-anchor="start">容量判断需检查训练、推理、切换三个阶段的峰值。能否加长 prompt 还取决于模型上下文上限和生成长度。</text>
+</svg>

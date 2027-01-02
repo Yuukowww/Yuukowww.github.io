@@ -35,5 +35,17 @@ vLLM 提供了五个IPC 相关class
 - `IPCWeightTransferInitInfo`
 - `IPCWeightTransferUpdateInfo `
 
-## pytorch IPC handle
 
+## 参数切换的 Time–Space Trade-off
+
+![KiRL、verl 与 slime 从训练发布权重到 rollout，再返回训练的流程](/picture/KiRL/KiRL02/policy-switch.svg)
+
+以 KiRL 的 FSDP2 + vLLM（TP = 1）为例，每张卡只持有一部分训练参数，推理却需要完整副本。训练结束后，FSDP2 通过 `full_tensor()` 逐个聚合参数，再通过同卡 CUDA IPC 分桶传给 vLLM，由 `load_weights()` 写入推理副本。Rollout 结束后，训练进程可以直接复用原来的分片。
+
+![同卡常驻和分阶段卸载在训练与推理阶段的单卡显存分配](/picture/KiRL/KiRL02/vram-tradeoff.svg)
+
+**同卡常驻**用显存换时间。两侧状态同时占用显存，每步能省下卸载和回载的时间。上表中权重发布从 45.49 秒降到 0.71 秒，比较的是两种传输方式，不能直接当作常驻相对卸载的加速比。
+
+**分阶段卸载**让当前阶段使用更多显存。训练时释放推理副本和 KV 缓存池，能给更大模型的参数、梯度和优化器状态留出空间。推理时卸载训练状态，腾出的显存可以分给 KV 缓存。在并发数和预留生成长度相同的情况下，就有机会容纳更长的 prompt。
+
+选配置时还要检查切换瞬间的显存峰值。即使训练和推理各自都能放下，聚合完整参数时，训练分片、通信缓冲区和推理权重也可能同时占用显存。
