@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 478" width="1240" height="478" role="img" aria-labelledby="title desc">
+  <title id="title">KiRL PPO 的联合反向传播</title>
+  <desc id="desc">共享隐状态送入语言模型头与价值头，两路梯度相加后一起反传到骨干。旧策略分数和价值目标均已冻结。</desc>
+  <defs>
+    <marker id="forward" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path fill="#52667e" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <marker id="backward" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path fill="#b04a1b" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <style>
+      text {font-family:Arial,"PingFang SC","Heiti SC",sans-serif;text-anchor:middle;font-size:24px;fill:#243957}
+      .head {font-weight:700;font-size:29px}
+      .actor {fill:#1c56a4}
+      .critic {fill:#046d62}
+      .grad {fill:#a44018;font-weight:600}
+      .fwd,.bwd {fill:none;stroke-width:4;stroke-linejoin:round}
+      .fwd {stroke:#52667e;marker-end:url(#forward)}
+      .bwd {stroke:#b04a1b;stroke-dasharray:9 6;marker-end:url(#backward)}
+    </style>
+  </defs>
+  <rect width="1240" height="478" rx="18" fill="#f6f8fc"/>
+  <text x="38" y="54" class="head" style="text-anchor:start">KiRL PPO　共享骨干与双头更新</text>
+  <path class="fwd" d="M768 44H836"/>
+  <text x="901" y="52">前向计算</text>
+  <path class="bwd" d="M994 44H1062"/>
+  <text x="1134" y="52" class="grad">梯度反传</text>
+  <path stroke="#d1dce9" stroke-width="2" d="M35 78H1205"/>
+  <rect x="36" y="196" width="231" height="157" rx="16" fill="#203958"/>
+  <text x="151" y="259" class="head" style="fill:white">Backbone</text>
+  <text x="151" y="307" style="fill:#d5e8ff">共享参数 θ</text>
+  <rect x="370" y="179" width="193" height="191" rx="16" fill="white" stroke="#adbed5" stroke-width="2"/>
+  <text x="466" y="231" class="head">隐状态 h<tspan dy="6" font-size="20">t</tspan></text>
+  <path stroke="#d1dce9" stroke-width="2" d="M392 263H541"/>
+  <text x="466" y="306" class="grad">两路梯度</text>
+  <text x="466" y="338" class="grad">相加</text>
+  <rect x="674" y="109" width="220" height="134" rx="16" fill="#dceaff"/>
+  <text x="784" y="164" class="head actor">LM Head</text>
+  <text x="784" y="207" class="actor">词表 logits</text>
+  <rect x="983" y="109" width="221" height="134" rx="16" fill="#eaf2ff" stroke="#9abde8" stroke-width="2"/>
+  <text x="1093" y="164" class="head actor">Actor</text>
+  <text x="1093" y="207" class="actor">策略损失 − 熵奖励</text>
+  <rect x="674" y="307" width="220" height="134" rx="16" fill="#ceefe8"/>
+  <text x="784" y="362" class="head critic">Value Head</text>
+  <text x="784" y="405" class="critic">状态价值 V<tspan dy="5" font-size="17">t</tspan></text>
+  <rect x="983" y="307" width="221" height="134" rx="16" fill="#e3f7f2" stroke="#86c7b9" stroke-width="2"/>
+  <text x="1093" y="362" class="head critic">Critic</text>
+  <text x="1093" y="405" class="critic">0.5 × 价值损失</text>
+  <path class="fwd" d="M267 227H366"/>
+  <path class="bwd" d="M370 322H271"/>
+  <path class="fwd" d="M563 209H592V146H670"/>
+  <path class="bwd" d="M674 207H627V249H567"/>
+  <path class="fwd" d="M563 296H628V342H670"/>
+  <path class="bwd" d="M674 405H592V338H567"/>
+  <path class="fwd" d="M894 146H978"/>
+  <path class="bwd" d="M983 207H898"/>
+  <path class="fwd" d="M894 342H978"/>
+  <path class="bwd" d="M983 405H898"/>
+</svg>
